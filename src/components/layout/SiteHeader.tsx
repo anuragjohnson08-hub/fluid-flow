@@ -13,7 +13,7 @@ import {
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { AppPage } from '../../utils/appRoute';
 import { getSectionScrollTarget } from '../../utils/appRoute';
-import type { KeywordRow } from '../../utils/keywords';
+import type { KeywordRow, SearchCategoryId } from '../../utils/keywords';
 import { LiquidWaterSurface } from '../ui/liquid-glass-navbar';
 import { DynamicIsland } from '../widgets/DynamicIsland';
 
@@ -21,12 +21,14 @@ interface SiteHeaderProps {
   isMobile: boolean;
   diOpen: boolean;
   query: string;
+  activeCategory: SearchCategoryId | null;
   matchCount: number;
   visibleKeywords: KeywordRow[];
   recentSearches: string[];
   onOpenDi: () => void;
   onCloseDi: () => void;
   onQueryChange: (value: string) => void;
+  onCategoryChange: (category: SearchCategoryId | null) => void;
   onCommitSearch: (value: string) => void;
   onRemoveRecentSearch: (value: string) => void;
   onClearRecentSearches: () => void;
@@ -40,12 +42,14 @@ export function SiteHeader({
   isMobile,
   diOpen,
   query,
+  activeCategory,
   matchCount,
   visibleKeywords,
   recentSearches,
   onOpenDi,
   onCloseDi,
   onQueryChange,
+  onCategoryChange,
   onCommitSearch,
   onRemoveRecentSearch,
   onClearRecentSearches,
@@ -217,30 +221,30 @@ export function SiteHeader({
     >
       <div
         ref={pillRef}
-        className="relative mx-auto flex max-w-[1080px] items-center justify-between gap-2 sm:gap-3 rounded-full border border-[#262626] bg-[#000000]/95 backdrop-blur-xl px-3 sm:px-4 py-2.5 shadow-[0_8px_40px_-12px_rgba(0,0,0,.9)]"
+        className="relative mx-auto flex max-w-[1080px] items-center justify-between gap-2 sm:gap-3 rounded-full border border-[#3b1646]/75 bg-[#09040f]/82 backdrop-blur-xl px-3 sm:px-4 py-2.5 shadow-[0_8px_40px_-12px_rgba(5,3,9,0.92),0_0_24px_-12px_rgba(255,31,90,0.22)]"
       >
         <div className="flex items-center gap-2.5 shrink-0">
           <a href="#/" className="flex items-center gap-2 shrink-0" aria-label="Fluid Flow home">
             <svg
-              className="h-7 w-7 shrink-0 rounded-full shadow-[0_0_12px_rgba(16,185,129,0.65)]"
+              className="h-7 w-7 shrink-0 rounded-full shadow-[0_0_14px_rgba(255,31,90,0.72)]"
               viewBox="0 0 28 28"
               aria-hidden="true"
             >
               <defs>
                 <radialGradient id="orb-logo" cx=".35" cy=".3" r="1">
-                  <stop offset="0%" stopColor="#D9F99D" />
-                  <stop offset="45%" stopColor="#34D399" />
-                  <stop offset="100%" stopColor="#065F46" />
+                  <stop offset="0%" stopColor="#f6e2e8" />
+                  <stop offset="45%" stopColor="#ff1f5a" />
+                  <stop offset="100%" stopColor="#5c0d31" />
                 </radialGradient>
               </defs>
               <circle cx="14" cy="14" r="12" fill="url(#orb-logo)" />
               <ellipse cx="10" cy="9" rx="4" ry="2.5" fill="#fff" opacity=".55" />
             </svg>
             <div className="leading-tight whitespace-nowrap">
-              <span className="block text-xs sm:text-sm font-bold text-white">
+              <span className="block text-xs sm:text-sm font-bold text-[#f6e2e8]">
                 Fluid Flow
               </span>
-              <span className="block text-[9px] font-medium text-[#a3a3a3]">
+              <span className="block text-[9px] font-medium text-[#c4b1be]">
                 One-Stop Hub
               </span>
             </div>
@@ -248,32 +252,32 @@ export function SiteHeader({
 
           <a
             href="#bento"
-            className="hidden lg:inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-full border border-[#262626] bg-[#0d0d0d] px-2.5 py-1 text-[10px] font-medium text-[#a3a3a3] hover:border-white/40 hover:text-white transition-colors"
+            className="hidden lg:inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-full border border-[#3b1646]/75 bg-[#12081c]/80 px-2.5 py-1 text-[10px] font-medium text-[#c4b1be] hover:border-[#ff1f5a]/55 hover:text-[#f6e2e8] transition-colors"
           >
-            <span className="h-1.5 w-1.5 rounded-full bg-white" />
+            <span className="h-1.5 w-1.5 rounded-full bg-[#ff1f5a] shadow-[0_0_8px_rgba(255,31,90,0.85)]" />
             <span>1.4K Rated</span>
           </a>
         </div>
 
         <div
-          className="flex md:hidden items-center gap-0.5 rounded-full border border-[#262626] bg-[#0d0d0d] p-1 text-[10px] font-semibold text-[#a3a3a3] shrink-0"
+          className="flex md:hidden items-center gap-0.5 rounded-full border border-[#3b1646]/75 bg-[#12081c]/80 p-1 text-[10px] font-semibold text-[#c4b1be] shrink-0"
           aria-label="Quick mobile navigation"
         >
           <a
             href="#bento"
-            className="rounded-full px-2 py-0.5 text-white bg-[#1a1a1a] hover:text-white transition-colors"
+            className="rounded-full px-2 py-0.5 text-[#f6e2e8] bg-[#2a0f32]/85 hover:text-white transition-colors"
           >
             Reviews
           </a>
           <a
             href="#pricing"
-            className="hidden sm:inline-block rounded-full px-2 py-0.5 hover:text-white transition-colors"
+            className="hidden sm:inline-block rounded-full px-2 py-0.5 hover:text-[#f6e2e8] transition-colors"
           >
             Verdicts
           </a>
           <a
             href="#features"
-            className="rounded-full px-2 py-0.5 hover:text-white transition-colors"
+            className="rounded-full px-2 py-0.5 hover:text-[#f6e2e8] transition-colors"
           >
             Picks
           </a>
@@ -281,7 +285,7 @@ export function SiteHeader({
 
         <nav
           ref={desktopNavRef}
-          className="nimbus-surface-host relative hidden md:flex items-center gap-1 rounded-full border border-[#262626]/80 px-1.5 py-1 text-sm text-[#a3a3a3]"
+          className="nimbus-surface-host relative hidden md:flex items-center gap-1 rounded-full border border-[#3b1646]/70 px-1.5 py-1 text-sm text-[#c4b1be]"
           aria-label="Primary"
         >
           <div
@@ -723,7 +727,7 @@ export function SiteHeader({
             itemRefs={desktopItemRefs}
             activeIndex={waterActiveIndex}
             orientation="horizontal"
-            tone="mono"
+            tone="crimson"
             borderRadius={999}
             enabled={!isMobile}
             rippleSignal={navRipple}
@@ -750,12 +754,14 @@ export function SiteHeader({
                 inHeader
                 isOpen={diOpen}
                 query={query}
+                activeCategory={activeCategory}
                 matchCount={matchCount}
                 visibleKeywords={visibleKeywords}
                 recentSearches={recentSearches}
                 onOpen={onOpenDi}
                 onClose={onCloseDi}
                 onQueryChange={onQueryChange}
+                onCategoryChange={onCategoryChange}
                 onCommitSearch={onCommitSearch}
                 onRemoveRecentSearch={onRemoveRecentSearch}
                 onClearRecentSearches={onClearRecentSearches}

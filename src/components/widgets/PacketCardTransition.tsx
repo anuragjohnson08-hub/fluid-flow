@@ -55,10 +55,10 @@ export function PacketCardTransition({
           frame.clipBottomPx > 0.5
             ? `inset(0px 0px ${frame.clipBottomPx.toFixed(1)}px 0px round ${frame.borderRadius.toFixed(1)}px)`
             : 'none';
-        card.style.borderColor = `rgba(255, 255, 255, ${(0.28 * frame.borderOpacity).toFixed(3)})`;
+        card.style.borderColor = `rgba(255, 92, 138, ${(0.36 * frame.borderOpacity).toFixed(3)})`;
         card.style.boxShadow =
           frame.borderOpacity > 0.02
-            ? `0 28px 80px -12px rgba(0, 0, 0, ${(0.88 * frame.borderOpacity).toFixed(3)}), 0 0 38px -8px rgba(52, 211, 153, ${(0.34 * frame.borderOpacity).toFixed(3)})`
+            ? `0 28px 80px -12px rgba(5, 3, 9, ${(0.9 * frame.borderOpacity).toFixed(3)}), 0 0 38px -8px rgba(255, 31, 90, ${(0.42 * frame.borderOpacity).toFixed(3)})`
             : 'none';
       }
 
@@ -117,7 +117,7 @@ export function PacketCardTransition({
     >
       <div
         ref={backdropRef}
-        className="absolute inset-0 bg-black/90 backdrop-blur-[3px]"
+        className="absolute inset-0 bg-[#050309]/90 backdrop-blur-[3px]"
         style={{ opacity: 0.08 }}
       />
 
@@ -125,7 +125,7 @@ export function PacketCardTransition({
         ref={cardRef}
         data-testid="packet-card-portal"
         data-phase="pull"
-        className="fixed overflow-hidden border bg-[#050505]"
+        className="fixed overflow-hidden border bg-[#050309]"
         style={{
           left: `${originRect.left}px`,
           top: `${originRect.top}px`,
@@ -137,7 +137,7 @@ export function PacketCardTransition({
         }}
       >
         <div
-          className="pointer-events-none absolute inset-x-0 top-0 z-20 h-px bg-gradient-to-r from-transparent via-emerald-300/70 to-transparent"
+          className="pointer-events-none absolute inset-x-0 top-0 z-20 h-px bg-gradient-to-r from-transparent via-[#ff5c8a]/75 to-transparent"
           aria-hidden="true"
         />
         <div
@@ -148,12 +148,12 @@ export function PacketCardTransition({
             transformOrigin: 'top left',
             willChange: 'transform',
           }}
-          className="relative overflow-hidden bg-black"
+          className="relative overflow-hidden bg-[#050309]"
         >
           <div
             className="pointer-events-none absolute inset-0"
             style={{
-              background: 'radial-gradient(ellipse at bottom, #0e0e0e 0%, #000000 100%)',
+              background: 'radial-gradient(ellipse at bottom, #1e0a26 0%, #050309 100%)',
             }}
           />
           <div className="relative z-10">

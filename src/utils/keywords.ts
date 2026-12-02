@@ -117,10 +117,78 @@ export const VERDICT_TIERS: VerdictTier[] = [
   },
 ];
 
-export function filterKeywords(query: string, items: KeywordRow[] = KEYWORDS): KeywordRow[] {
+export type SearchCategoryId = 'reviews' | 'suggestions' | 'gaming' | 'perfect' | 'time-waste';
+
+export interface SearchCategory {
+  id: SearchCategoryId;
+  label: string;
+  placeholder: string;
+}
+
+export const SEARCH_CATEGORIES: readonly SearchCategory[] = [
+  {
+    id: 'reviews',
+    label: 'Reviews',
+    placeholder: 'Search game reviews, Story, Graphics...',
+  },
+  {
+    id: 'suggestions',
+    label: 'Suggestions',
+    placeholder: 'Search swap picks & alternatives...',
+  },
+  {
+    id: 'gaming',
+    label: 'Gaming',
+    placeholder: 'Search action & graphics titles...',
+  },
+  {
+    id: 'perfect',
+    label: 'Perfect',
+    placeholder: 'Search Perfect 8.5+ games...',
+  },
+  {
+    id: 'time-waste',
+    label: 'Time Waste',
+    placeholder: 'Search Time Waste alerts...',
+  },
+] as const;
+
+export function getSearchCategory(category: SearchCategoryId | null | undefined): SearchCategory | null {
+  if (!category) return null;
+  return SEARCH_CATEGORIES.find((c) => c.id === category) ?? null;
+}
+
+export function matchesSearchCategory(
+  item: KeywordRow,
+  category: SearchCategoryId | null | undefined,
+): boolean {
+  if (!category || category === 'reviews') return true;
+  if (category === 'suggestions') {
+    return item.suggestion.toLowerCase().includes('instead');
+  }
+  if (category === 'gaming') {
+    return item.action >= 6.8 && item.graphics >= 8.0;
+  }
+  if (category === 'perfect') {
+    return item.verdict === 'Perfect';
+  }
+  if (category === 'time-waste') {
+    return item.verdict === 'Time Waste';
+  }
+  return true;
+}
+
+export function filterKeywords(
+  query: string,
+  items: KeywordRow[] = KEYWORDS,
+  category: SearchCategoryId | null = null,
+): KeywordRow[] {
+  const categoryItems = category
+    ? items.filter((item) => matchesSearchCategory(item, category))
+    : items;
   const normalized = (query || '').trim().toLowerCase();
-  if (!normalized) return items;
-  return items.filter((item) => {
+  if (!normalized) return categoryItems;
+  return categoryItems.filter((item) => {
     const searchable = [
       item.term,
       item.verdict,
@@ -135,18 +203,40 @@ export function filterKeywords(query: string, items: KeywordRow[] = KEYWORDS): K
   });
 }
 
+export function getCategoryMatchCount(
+  category: SearchCategoryId,
+  query: string,
+  items: KeywordRow[] = KEYWORDS,
+): number {
+  return filterKeywords(query, items, category).length;
+}
+
 export function getKeywordSummary(
   matchCount: number,
   query: string,
+  category: SearchCategoryId | null = null,
 ): {
   heading: string;
   subtitle: string;
 } {
   const normalized = (query || '').trim();
-  if (!normalized) {
+  const activeCat = getSearchCategory(category);
+  if (!normalized && !activeCat) {
     return {
       heading: 'One-Stop Game Reviews',
       subtitle: 'Story · Graphics · Action + Suggestions',
+    };
+  }
+  if (activeCat && !normalized) {
+    return {
+      heading: `Game Reviews · ${matchCount} match${matchCount === 1 ? '' : 'es'}`,
+      subtitle: `Filtered by ${activeCat.label}`,
+    };
+  }
+  if (activeCat && normalized) {
+    return {
+      heading: `Game Reviews · ${matchCount} match${matchCount === 1 ? '' : 'es'}`,
+      subtitle: `${activeCat.label} · Fluid Flow Search`,
     };
   }
   return {
@@ -167,3 +257,74 @@ export function getVerdictDisplay(tier: VerdictTier, showActionRule: boolean): {
 export function isValidEmail(email: string): boolean {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test((email || '').trim());
 }
+
+export interface TrendingGameSearch {
+  id: string;
+  label: string;
+  query: string;
+  score: string;
+}
+
+export const TRENDING_GAME_SEARCHES: readonly TrendingGameSearch[] = [
+  { id: 'elden-ring', label: 'Elden Ring', query: 'Elden Ring', score: '9.5' },
+  { id: 'cyberpunk-2077', label: 'Cyberpunk 2077', query: 'Cyberpunk 2077', score: '9.4' },
+  { id: 'sekiro', label: 'Sekiro', query: 'Sekiro', score: '9.6' },
+  { id: 'lies-of-p', label: 'Lies of P', query: 'Lies of P', score: '9.2' },
+  { id: 'starfield', label: 'Starfield', query: 'Starfield', score: '7.3' },
+  { id: 'mass-effect-le', label: 'Mass Effect LE', query: 'Mass Effect LE', score: '9.1' },
+  { id: 'ghostrunner', label: 'Ghostrunner', query: 'Ghostrunner', score: '8.9' },
+  { id: 'control', label: 'Control', query: 'Control', score: '8.8' },
+] as const;
+
+export function isTrendingSearchActive(term: string, currentQuery: string): boolean {
+  const a = (term || '').trim().toLowerCase();
+  const b = (currentQuery || '').trim().toLowerCase();
+  return a.length > 0 && a === b;
+}
+
+export function resolveTrendingSelection(
+  term: string,
+  currentQuery: string,
+  activeCategory: SearchCategoryId | null,
+  items: KeywordRow[] = KEYWORDS,
+): { nextQuery: string; nextCategory: SearchCategoryId | null; committedTerm: string | null } {
+  const normalized = (term || '').trim();
+  if (!normalized) {
+    return { nextQuery: '', nextCategory: activeCategory, committedTerm: null };
+  }
+  if (isTrendingSearchActive(normalized, currentQuery)) {
+    return { nextQuery: '', nextCategory: activeCategory, committedTerm: null };
+  }
+  const hasMatchesInCategory =
+    !activeCategory || filterKeywords(normalized, items, activeCategory).length > 0;
+  return {
+    nextQuery: normalized,
+    nextCategory: hasMatchesInCategory ? activeCategory : null,
+    committedTerm: normalized,
+  };
+}
+
+export interface HorizontalScrollState {
+  canScrollLeft: boolean;
+  canScrollRight: boolean;
+  isScrollable: boolean;
+}
+
+export function computeHorizontalScrollState(
+  scrollLeft: number,
+  scrollWidth: number,
+  clientWidth: number,
+  threshold = 2,
+): HorizontalScrollState {
+  const maxScroll = Math.max(0, scrollWidth - clientWidth);
+  if (maxScroll <= threshold) {
+    return { canScrollLeft: false, canScrollRight: false, isScrollable: false };
+  }
+  const clamped = Math.min(maxScroll, Math.max(0, scrollLeft));
+  return {
+    canScrollLeft: clamped > threshold,
+    canScrollRight: maxScroll - clamped > threshold,
+    isScrollable: true,
+  };
+}
+

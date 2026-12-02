@@ -22,16 +22,16 @@ export function WaitlistSection() {
   return (
     <section id="cta" className="px-4 pb-24 scroll-mt-24">
       <div
-        className="reveal relative mx-auto max-w-5xl overflow-hidden rounded-2xl border border-white/25 px-6 py-16 sm:py-20 text-center shadow-[0_0_24px_rgba(255,255,255,0.08)]"
+        className="reveal relative mx-auto max-w-5xl overflow-hidden rounded-2xl border border-[#ff5c8a]/30 backdrop-blur-md px-6 py-16 sm:py-20 text-center shadow-[0_0_32px_rgba(255,31,90,0.16)]"
         style={{
           background:
-            'linear-gradient(160deg,#1a1a1a 0%,#0b0b0b 52%,#000000 100%)',
+            'linear-gradient(160deg, rgba(36, 12, 44, 0.86) 0%, rgba(11, 5, 18, 0.88) 52%, rgba(5, 3, 9, 0.92) 100%)',
         }}
       >
         <div className="absolute inset-0 bg-grid opacity-60" aria-hidden="true" />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#000000]/90 via-[#000000]/45 to-transparent"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050309]/85 via-[#050309]/40 to-transparent"
         />
         <div
           className="absolute left-1/2 top-[-120px] h-64 w-[520px] -translate-x-1/2 rounded-full glow-backdrop pointer-events-none"
@@ -43,7 +43,7 @@ export function WaitlistSection() {
             One stop for every game.
             <br />
             Zero wasted hours.
-            <span className="mt-2 block text-xl sm:text-2xl font-bold text-neutral-300">
+            <span className="mt-2 block text-xl sm:text-2xl font-bold text-[#ff5c8a]">
               (Yet to release)
             </span>
           </h2>
@@ -69,8 +69,8 @@ export function WaitlistSection() {
                   if (error) setError(false);
                 }}
                 placeholder="Your email"
-                className={`flex-1 rounded-xl border bg-black/40 px-4 py-3 text-sm text-white placeholder-neutral-400 focus:border-white/50 focus:outline-none focus:ring-2 focus:ring-white/20 transition-colors ${
-                  error ? 'border-white/70' : 'border-white/20'
+                className={`flex-1 rounded-xl border bg-[#07030c]/70 px-4 py-3 text-sm text-[#f6e2e8] placeholder-[#9e8798] focus:border-[#ff5c8a]/70 focus:outline-none focus:ring-2 focus:ring-[#ff1f5a]/25 transition-colors ${
+                  error ? 'border-[#ff1f5a]' : 'border-[#3b1646]/80'
                 }`}
               />
               <button
@@ -84,14 +84,14 @@ export function WaitlistSection() {
           ) : (
             <p
               id="waitlist-success"
-              className="mx-auto mt-9 flex max-w-md items-center justify-center gap-2 rounded-xl border border-white/30 bg-white/10 px-4 py-3 text-sm font-medium text-white"
+              className="mx-auto mt-9 flex max-w-md items-center justify-center gap-2 rounded-xl border border-[#ff5c8a]/40 bg-[#ff1f5a]/15 px-4 py-3 text-sm font-medium text-[#f6e2e8]"
             >
-              <Check className="h-4 w-4 shrink-0" aria-hidden="true" /> This is just testing. Your email was not stored or sent.
+              <Check className="h-4 w-4 shrink-0 text-[#ff5c8a]" aria-hidden="true" /> This is just testing. Your email was not stored or sent.
             </p>
           )}
 
           {error && (
-            <p id="waitlist-error" className="mt-3 text-xs font-medium text-neutral-200">
+            <p id="waitlist-error" className="mt-3 text-xs font-medium text-[#ff5c8a]">
               Please enter a valid email address.
             </p>
           )}

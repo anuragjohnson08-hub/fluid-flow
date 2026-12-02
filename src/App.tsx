@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { AppLoader } from './components/layout/AppLoader';
-import { CosmicSky } from './components/layout/CosmicSky';
 import { SiteFooter } from './components/layout/SiteFooter';
 import { SiteHeader } from './components/layout/SiteHeader';
+import HalftoneNebula from './components/ui/halftone-nebula';
 import { ClientTestimonial } from './components/sections/ClientTestimonial';
 import { FeaturesSection } from './components/sections/FeaturesSection';
 import { HeroDashboard } from './components/sections/HeroDashboard';
@@ -11,19 +11,22 @@ import { PricingSection } from './components/sections/PricingSection';
 import { ReviewDeckSection } from './components/sections/ReviewDeckSection';
 import { WaitlistSection } from './components/sections/WaitlistSection';
 import { PacketCardTransition } from './components/widgets/PacketCardTransition';
+import { TektonixBadge } from './components/widgets/TektonixBadge';
 import {
   REVIEWS_HASH,
   resolvePageFromLocation,
   type AppPage,
   type PacketOriginRect,
 } from './utils/appRoute';
-import { filterKeywords } from './utils/keywords';
+import { filterKeywords, type SearchCategoryId } from './utils/keywords';
 import {
   addRecentSearch,
   loadRecentSearches,
   removeRecentSearch,
   saveRecentSearches,
 } from './utils/recentSearches';
+
+const NEBULA_BACKGROUND_PARAMS = { planetX: 0.74, planetY: 0.2 };
 
 export default function App() {
   const [activePage, setActivePage] = useState<AppPage>(() =>
@@ -34,11 +37,15 @@ export default function App() {
   );
   const [diOpen, setDiOpen] = useState(false);
   const [query, setQuery] = useState('');
+  const [activeCategory, setActiveCategory] = useState<SearchCategoryId | null>(null);
   const [recentSearches, setRecentSearches] = useState<string[]>(() => loadRecentSearches());
   const [termsOpen, setTermsOpen] = useState(true);
   const [packetOrigin, setPacketOrigin] = useState<PacketOriginRect | null>(null);
 
-  const visibleKeywords = useMemo(() => filterKeywords(query), [query]);
+  const visibleKeywords = useMemo(
+    () => filterKeywords(query, undefined, activeCategory),
+    [query, activeCategory],
+  );
 
   const navigateToReviews = useCallback(
     (originRect?: PacketOriginRect) => {
@@ -105,6 +112,7 @@ export default function App() {
   const handleCloseDi = useCallback(() => {
     setDiOpen(false);
     setQuery('');
+    setActiveCategory(null);
   }, []);
 
   const handleCommitSearch = useCallback((rawQuery: string) => {
@@ -136,6 +144,7 @@ export default function App() {
       setIsMobile(mq.matches);
       setDiOpen(false);
       setQuery('');
+      setActiveCategory(null);
     };
     mq.addEventListener('change', sync);
     return () => mq.removeEventListener('change', sync);
@@ -224,18 +233,26 @@ export default function App() {
   return (
     <>
       <AppLoader />
-      <CosmicSky />
+      <HalftoneNebula
+        preset="crimson"
+        params={NEBULA_BACKGROUND_PARAMS}
+        height="100%"
+        globalPointer
+        className="fixed inset-0 z-0 pointer-events-none"
+      />
 
       <SiteHeader
         isMobile={isMobile}
         diOpen={diOpen}
         query={query}
+        activeCategory={activeCategory}
         matchCount={visibleKeywords.length}
         visibleKeywords={visibleKeywords}
         recentSearches={recentSearches}
         onOpenDi={handleOpenDi}
         onCloseDi={handleCloseDi}
         onQueryChange={setQuery}
+        onCategoryChange={setActiveCategory}
         onCommitSearch={handleCommitSearch}
         onRemoveRecentSearch={handleRemoveRecentSearch}
         onClearRecentSearches={handleClearRecentSearches}
@@ -259,11 +276,13 @@ export default function App() {
               isMobile={isMobile}
               diOpen={diOpen}
               query={query}
+              activeCategory={activeCategory}
               visibleKeywords={visibleKeywords}
               recentSearches={recentSearches}
               onOpenDi={handleOpenDi}
               onCloseDi={handleCloseDi}
               onQueryChange={setQuery}
+              onCategoryChange={setActiveCategory}
               onCommitSearch={handleCommitSearch}
               onRemoveRecentSearch={handleRemoveRecentSearch}
               onClearRecentSearches={handleClearRecentSearches}
@@ -281,6 +300,8 @@ export default function App() {
       {activePage === 'home' && (
         <SiteFooter termsOpen={termsOpen} onTermsOpenChange={setTermsOpen} />
       )}
+
+      <TektonixBadge onNavigateFooter={() => navigateToHome('footer')} />
     </>
   );
 }

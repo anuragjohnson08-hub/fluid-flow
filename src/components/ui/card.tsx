@@ -5,7 +5,7 @@ export const Card = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDi
     <div
       ref={ref}
       data-slot="card"
-      className={`[--card-spacing:1.5rem] flex flex-col gap-6 rounded-2xl border border-[#2A9D8F]/30 bg-[#264653] py-(--card-spacing) text-[#FAF3E0] shadow-[0_0_20px_rgba(42,157,143,0.12)] ${className}`.trim()}
+      className={`[--card-spacing:1.5rem] relative flex flex-col gap-5 overflow-hidden rounded-2xl border border-[#3b1646]/85 bg-[#0a0510]/88 py-(--card-spacing) text-[#f6e2e8] backdrop-blur-2xl shadow-[0_28px_80px_-16px_rgba(5,3,9,0.94),0_0_52px_-16px_rgba(255,31,90,0.34)] ${className}`.trim()}
       {...props}
     />
   ),
@@ -17,7 +17,7 @@ export const CardHeader = React.forwardRef<HTMLDivElement, React.HTMLAttributes<
     <div
       ref={ref}
       data-slot="card-header"
-      className={`flex flex-col gap-1.5 px-(--card-spacing) text-left ${className}`.trim()}
+      className={`relative z-10 flex flex-col gap-2 px-(--card-spacing) text-left ${className}`.trim()}
       {...props}
     />
   ),
@@ -29,7 +29,7 @@ export const CardTitle = React.forwardRef<HTMLHeadingElement, React.HTMLAttribut
     <h3
       ref={ref}
       data-slot="card-title"
-      className={`text-base font-bold leading-none tracking-tight text-[#FAF3E0] ${className}`.trim()}
+      className={`text-base font-bold leading-snug tracking-tight text-white ${className}`.trim()}
       {...props}
     />
   ),
@@ -43,7 +43,7 @@ export const CardDescription = React.forwardRef<
   <p
     ref={ref}
     data-slot="card-description"
-    className={`text-xs text-[#FAF3E0]/75 ${className}`.trim()}
+    className={`text-xs leading-relaxed text-neutral-300 ${className}`.trim()}
     {...props}
   />
 ))
@@ -54,7 +54,7 @@ export const CardContent = React.forwardRef<HTMLDivElement, React.HTMLAttributes
     <div
       ref={ref}
       data-slot="card-content"
-      className={`px-(--card-spacing) text-left ${className}`.trim()}
+      className={`relative z-10 px-(--card-spacing) text-left ${className}`.trim()}
       {...props}
     />
   ),
@@ -66,7 +66,7 @@ export const CardFooter = React.forwardRef<HTMLDivElement, React.HTMLAttributes<
     <div
       ref={ref}
       data-slot="card-footer"
-      className={`flex items-center border-t border-[#2A9D8F]/30 px-(--card-spacing) pt-4 ${className}`.trim()}
+      className={`relative z-10 flex items-center border-t border-white/10 px-(--card-spacing) pt-4 ${className}`.trim()}
       {...props}
     />
   ),

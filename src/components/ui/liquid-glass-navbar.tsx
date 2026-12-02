@@ -28,7 +28,7 @@ export type LiquidNavItem = {
   fx?: NimbusFx;
 };
 
-export type LiquidTone = "light" | "dark" | "emerald" | "mono";
+export type LiquidTone = "light" | "dark" | "emerald" | "mono" | "crimson";
 export type LiquidOrientation = "horizontal" | "vertical";
 
 export type LiquidNavbarProps = {
@@ -107,11 +107,14 @@ const NIMBUS_CSS = `
 .nimbus-nav[data-tone="dark"]{--n-tint:rgba(10,18,40,.26);--n-fg:#F1F7FF;--n-fg-soft:rgba(241,247,255,.66);--n-rim:rgba(255,255,255,.34)}
 .nimbus-nav[data-tone="emerald"]{--n-tint:rgba(13,20,16,.78);--n-fg:#f9fafb;--n-fg-soft:#9ca3af;--n-rim:rgba(52,211,153,.36)}
 .nimbus-nav[data-tone="mono"]{--n-tint:rgba(14,14,14,.78);--n-fg:#ffffff;--n-fg-soft:#a3a3a3;--n-rim:rgba(255,255,255,.32)}
+.nimbus-nav[data-tone="crimson"]{--n-tint:rgba(14,6,22,.76);--n-fg:#f6e2e8;--n-fg-soft:#c4b1be;--n-rim:rgba(255,31,90,.42)}
 .nimbus-surface-host{isolation:isolate}
 .nimbus-surface-host[data-tone="emerald"]{--n-tint:rgba(13,20,16,.72);--n-rim:rgba(52,211,153,.28)}
 .nimbus-surface-host[data-tone="mono"]{--n-tint:rgba(12,12,12,.76);--n-rim:rgba(255,255,255,.26)}
+.nimbus-surface-host[data-tone="crimson"]{--n-tint:rgba(14,6,22,.74);--n-rim:rgba(255,31,90,.36)}
 .nimbus-surface-host[data-orientation="vertical"][data-tone="emerald"]{--n-tint:rgba(6,10,8,.55);--n-rim:rgba(52,211,153,.12)}
 .nimbus-surface-host[data-orientation="vertical"][data-tone="mono"]{--n-tint:rgba(8,8,8,.7);--n-rim:rgba(255,255,255,.14)}
+.nimbus-surface-host[data-orientation="vertical"][data-tone="crimson"]{--n-tint:rgba(10,5,17,.62);--n-rim:rgba(255,31,90,.2)}
 .nimbus-glass{position:absolute;inset:0;border-radius:inherit;z-index:-2;overflow:hidden;background:var(--n-tint,rgba(12,12,12,.76));pointer-events:none;
   -webkit-backdrop-filter:blur(12px) saturate(1.25) brightness(1.06);backdrop-filter:blur(12px) saturate(1.25) brightness(1.06);
   box-shadow:inset 0 1px 1px var(--n-rim,rgba(255,255,255,.28)),inset 0 0 0 1px rgba(255,255,255,.12),0 12px 32px -14px rgba(0,0,0,.75),0 2px 6px rgba(0,0,0,.45)}
@@ -119,8 +122,11 @@ const NIMBUS_CSS = `
   box-shadow:inset 0 1px 1px rgba(167,243,208,.22),inset 0 0 0 1px rgba(52,211,153,.16),0 10px 30px -12px rgba(6,78,59,.4),0 2px 8px rgba(0,0,0,.5)}
 .nimbus-nav[data-tone="mono"] .nimbus-glass,.nimbus-surface-host[data-tone="mono"] .nimbus-glass{
   box-shadow:inset 0 1px 1px rgba(255,255,255,.2),inset 0 0 0 1px rgba(255,255,255,.12),0 10px 30px -12px rgba(0,0,0,.75),0 2px 8px rgba(0,0,0,.55)}
+.nimbus-nav[data-tone="crimson"] .nimbus-glass,.nimbus-surface-host[data-tone="crimson"] .nimbus-glass{
+  box-shadow:inset 0 1px 1px rgba(246,226,232,.22),inset 0 0 0 1px rgba(255,31,90,.24),0 10px 30px -12px rgba(92,13,49,.55),0 2px 8px rgba(5,3,9,.6)}
 .nimbus-surface-host[data-orientation="vertical"][data-tone="emerald"] .nimbus-glass,
-.nimbus-surface-host[data-orientation="vertical"][data-tone="mono"] .nimbus-glass{
+.nimbus-surface-host[data-orientation="vertical"][data-tone="mono"] .nimbus-glass,
+.nimbus-surface-host[data-orientation="vertical"][data-tone="crimson"] .nimbus-glass{
   box-shadow:none}
 .nimbus-nav[data-refract="on"] .nimbus-glass,.nimbus-surface-host[data-refract="on"] .nimbus-glass{
   -webkit-backdrop-filter:url(#nimbus-refract) blur(2px) saturate(1.25) brightness(1.06);
@@ -136,6 +142,9 @@ const NIMBUS_CSS = `
 [data-tone="mono"] .nimbus-drop{
   background:radial-gradient(120% 140% at 30% 0%,rgba(255,255,255,.36),rgba(255,255,255,0) 60%),rgba(255,255,255,.16);
   box-shadow:inset 0 1px 1px rgba(255,255,255,.58),inset 0 -2px 6px rgba(163,163,163,.32),inset 0 0 0 1px rgba(255,255,255,.34),0 6px 18px -6px rgba(255,255,255,.22)}
+[data-tone="crimson"] .nimbus-drop{
+  background:radial-gradient(120% 140% at 30% 0%,rgba(246,226,232,.46),rgba(255,31,90,0) 60%),rgba(255,31,90,.24);
+  box-shadow:inset 0 1px 1px rgba(246,226,232,.62),inset 0 -2px 6px rgba(192,18,69,.5),inset 0 0 0 1px rgba(255,92,138,.48),0 6px 18px -6px rgba(255,31,90,.46)}
 [data-gl="off"] .nimbus-drop{display:block}
 .nimbus-item{position:relative;z-index:1;display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 16px;border:0;border-radius:999px;background:none;color:var(--n-fg-soft);
   font-family:inherit;font-weight:500;font-size:14px;line-height:1;letter-spacing:-.01em;text-decoration:none;cursor:pointer;transition:color .25s}
@@ -215,7 +224,7 @@ const VERT = `attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}`;
 const FRAG = `precision highp float;
 uniform vec2 uRes;uniform float uDpr;uniform float uTime;uniform vec4 uPill;uniform float uPillRad;
 uniform vec4 uSubPanel;uniform float uSubRad;uniform vec4 uBridge;
-uniform vec4 uBlob[6];uniform float uSy[6];uniform vec4 uRip[6];uniform vec3 uMouse;uniform float uDark;uniform float uAmb;uniform float uEmerald;uniform float uMono;uniform float uShowRim;
+uniform vec4 uBlob[6];uniform float uSy[6];uniform vec4 uRip[6];uniform vec3 uMouse;uniform float uDark;uniform float uAmb;uniform float uEmerald;uniform float uMono;uniform float uCrimson;uniform float uShowRim;
 float sdRB(vec2 p,vec2 b,float r){vec2 q=abs(p)-b+r;return length(max(q,0.))+min(max(q.x,q.y),0.)-r;}
 float sdCap(vec2 p,vec4 B,float sy){p-=B.xy;p.y/=sy;p.x=max(abs(p.x)-B.z,0.);return(length(p)-B.w)*min(1.,sy);}
 float smin(float a,float b,float k){float h=clamp(.5+.5*(b-a)/k,0.,1.);return mix(b,a,h)-k*h*(1.-h);}
@@ -242,34 +251,37 @@ void main(){
  vec3 oceanIrid=.5+.5*cos(6.2831*(vec3(0.,.33,.67)+fres*.85+p.x*.0028+uTime*.04));
  vec3 emIrid=mix(vec3(0.04,0.48,0.34),vec3(0.20,0.83,0.60),.5+.5*cos(6.2831*(fres*.75+p.x*.0026+p.y*.002+uTime*.04)));
  vec3 monoIrid=vec3(0.45)+0.35*cos(6.2831*(fres*.75+p.x*.0026+p.y*.002+uTime*.04));
- vec3 irid=mix(mix(oceanIrid,emIrid,uEmerald),monoIrid,uMono);
+ vec3 crimIrid=mix(vec3(0.62,0.08,0.28),vec3(1.0,0.24,0.46),.5+.5*cos(6.2831*(fres*.75+p.x*.0026+p.y*.002+uTime*.04)));
+ vec3 irid=mix(mix(mix(oceanIrid,emIrid,uEmerald),monoIrid,uMono),crimIrid,uCrimson);
  float pm=smoothstep(1.,-1.,dp);float cm=smoothstep(1.,-1.,dcon);float dm=smoothstep(1.,-1.,dd)*smoothstep(1.,-2.,dcon);
  float sh=smoothstep(9.,-9.,dropD(p-vec2(0.,5.)))*(1.-dm)*cm*(.11+.07*uDark);
- vec3 shCol=mix(mix(vec3(0.,.14,.36),vec3(.02,.20,.13),uEmerald),vec3(.02),uMono);
+ vec3 shCol=mix(mix(mix(vec3(0.,.14,.36),vec3(.02,.20,.13),uEmerald),vec3(.02),uMono),vec3(.24,.03,.12),uCrimson);
  vec3 c=shCol*sh;float a=sh;
  float pa=clamp(pm*(fres*.42+spec*.7+spec2*.6)*uShowRim,0.,1.);
- vec3 borderWhite=mix(mix(vec3(1.),vec3(.35,.92,.72),uEmerald),vec3(.88),uMono);
+ vec3 borderWhite=mix(mix(mix(vec3(1.),vec3(.35,.92,.72),uEmerald),vec3(.88),uMono),vec3(1.,.48,.66),uCrimson);
  c=mix(borderWhite,irid,.55*fres)*pa+c*(1.-pa);a=pa+a*(1.-pa);
  float th=lens(dd,11.);
  float cs=caus((p+n.xy*th*18.)*.085,uTime*.9);
  vec3 oceanTint=mix(vec3(.80,.95,1.),vec3(.55,.82,1.),uDark);
  vec3 emTint=mix(vec3(.06,.68,.48),vec3(.04,.46,.32),uDark);
  vec3 monoTint=mix(vec3(.65),vec3(.36),uDark);
- vec3 tint=mix(mix(oceanTint,emTint,uEmerald),monoTint,uMono);
+ vec3 crimTint=mix(vec3(.92,.14,.38),vec3(.58,.08,.24),uDark);
+ vec3 tint=mix(mix(mix(oceanTint,emTint,uEmerald),monoTint,uMono),crimTint,uCrimson);
  float rim=dm*(1.-smoothstep(0.,7.,-dd));
  float cres=dm*smoothstep(.18,.62,dot(n.xy,normalize(vec2(.55,.85))))*smoothstep(0.,3.,-dd);
  float body=.5+.5*clamp(-n.y*3.,-1.,1.);
- float toneMix=max(uEmerald,uMono);
+ float toneMix=max(max(uEmerald,uMono),uCrimson);
  float da=dm*mix(.26+.18*body, .24+.14*body, toneMix)*(1.-.18*uDark);
- vec3 bodyHi=mix(mix(vec3(1.),vec3(.24,.85,.62),uEmerald),vec3(.92),uMono);
+ vec3 bodyHi=mix(mix(mix(vec3(1.),vec3(.24,.85,.62),uEmerald),vec3(.92),uMono),vec3(.98,.58,.72),uCrimson);
  vec3 dc=mix(tint,bodyHi,body*.42);
  float la=rim*mix(.22,.52,toneMix);
  vec3 oceanRim=mix(vec3(0.,.42,.78),vec3(.1,.55,.95),uDark);
  vec3 emRim=vec3(.20,.83,.60);
  vec3 monoRim=vec3(.78);
- vec3 lc=mix(mix(oceanRim,emRim,uEmerald),monoRim,uMono);
+ vec3 crimRim=vec3(1.,.26,.48);
+ vec3 lc=mix(mix(mix(oceanRim,emRim,uEmerald),monoRim,uMono),crimRim,uCrimson);
  dc=lc*la+dc*da*(1.-la);da=la+da*(1.-la);
- vec3 glintCol=mix(mix(vec3(1.),vec3(.78,1.,.91),uEmerald),vec3(.96),uMono);
+ vec3 glintCol=mix(mix(mix(vec3(1.),vec3(.78,1.,.91),uEmerald),vec3(.96),uMono),vec3(.98,.89,.92),uCrimson);
  la=clamp(cres*mix(.7,.42,toneMix)+smoothstep(.62,1.,cs)*mix(.28,.22,toneMix)*th*dm,0.,1.);dc=glintCol*la+dc*(1.-la);da=la+da*(1.-la);
  la=clamp(dm*(spec*mix(1.2,.85,toneMix)+spec2*mix(.5,.32,toneMix)),0.,1.);dc=glintCol*la+dc*(1.-la);da=la+da*(1.-la);
  la=dm*smoothstep(-2.,0.,dd)*mix(.4,.55,toneMix);dc=mix(glintCol,irid,.45)*la+dc*(1.-la);da=la+da*(1.-la);
@@ -357,6 +369,7 @@ function initGL(canvas: HTMLCanvasElement) {
     "uAmb",
     "uEmerald",
     "uMono",
+    "uCrimson",
     "uShowRim",
   ]) {
     u[n] = gl.getUniformLocation(p, n);
@@ -419,9 +432,11 @@ export function LiquidWaterSurface({
   const dark = tone === "light" ? 0 : 1;
   const emerald = tone === "emerald" ? 1 : 0;
   const mono = tone === "mono" ? 1 : 0;
+  const crimson = tone === "crimson" ? 1 : 0;
   const darkRef = React.useRef(dark);
   const emeraldRef = React.useRef(emerald);
   const monoRef = React.useRef(mono);
+  const crimsonRef = React.useRef(crimson);
   const radiusRef = React.useRef(borderRadius);
   const orientRef = React.useRef(orientation);
   const activeIndexRef = React.useRef(activeIndex);
@@ -430,6 +445,7 @@ export function LiquidWaterSurface({
   darkRef.current = dark;
   emeraldRef.current = emerald;
   monoRef.current = mono;
+  crimsonRef.current = crimson;
   radiusRef.current = borderRadius;
   orientRef.current = orientation;
   activeIndexRef.current = activeIndex;
@@ -606,6 +622,7 @@ export function LiquidWaterSurface({
       g.uniform1f(u.uAmb, s.reduce ? 0 : 1);
       g.uniform1f(u.uEmerald, emeraldRef.current);
       g.uniform1f(u.uMono, monoRef.current);
+      g.uniform1f(u.uCrimson, crimsonRef.current);
       g.uniform1f(u.uShowRim, orientRef.current === "vertical" ? 0 : 1);
       g.clearColor(0, 0, 0, 0);
       g.clear(g.COLOR_BUFFER_BIT);

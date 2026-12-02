@@ -18,19 +18,19 @@ const TIER_META: Record<
   Perfect: {
     accentText: 'text-[#34d399]',
     accentDot: 'bg-[#10b981]',
-    accentBorder: 'border-[#34d399]/30 hover:border-[#34d399]/70 hover:shadow-[0_0_24px_rgba(52,211,153,0.26)]',
+    accentBorder: 'border-[#34d399]/35 hover:border-[#34d399]/75 hover:shadow-[0_0_24px_rgba(52,211,153,0.28)]',
     meterLeft: '85%',
     meterWidth: '15%',
     meterFill: 'bg-gradient-to-r from-[#10b981] to-[#a7f3d0]',
     surfaceStyle: {
-      background: 'linear-gradient(115deg, #064e3b 0%, #0d1410 52%)',
+      background: 'linear-gradient(115deg, rgba(6, 78, 59, 0.52) 0%, rgba(10, 5, 16, 0.84) 55%)',
     },
     rankLabel: 'Tier 01 · Must Play',
   },
   Okish: {
     accentText: 'text-[#f59e0b]',
     accentDot: 'bg-[#f59e0b]',
-    accentBorder: 'border-[#1e2e25] hover:border-[#f59e0b]/60 hover:shadow-[0_0_24px_rgba(245,158,11,0.2)]',
+    accentBorder: 'border-[#3b1646]/70 hover:border-[#f59e0b]/60 hover:shadow-[0_0_24px_rgba(245,158,11,0.2)]',
     meterLeft: '65%',
     meterWidth: '20%',
     meterFill: 'bg-gradient-to-r from-[#f59e0b] to-amber-300',
@@ -39,7 +39,7 @@ const TIER_META: Record<
   'Time Waste': {
     accentText: 'text-rose-300',
     accentDot: 'bg-rose-400',
-    accentBorder: 'border-[#1e2e25] hover:border-rose-400/60 hover:shadow-[0_0_24px_rgba(251,113,133,0.2)]',
+    accentBorder: 'border-[#3b1646]/70 hover:border-rose-400/60 hover:shadow-[0_0_24px_rgba(251,113,133,0.2)]',
     meterLeft: '0%',
     meterWidth: '65%',
     meterFill: 'bg-gradient-to-r from-rose-600 to-rose-400',
@@ -76,19 +76,19 @@ export function PricingSection() {
       <div className="mx-auto max-w-5xl">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div className="max-w-xl">
-            <p className="reveal text-xs font-bold uppercase tracking-[0.18em] text-emerald-400">
+            <p className="reveal text-xs font-bold uppercase tracking-[0.18em] text-[#ff5c8a]">
               Rating Rubric &amp; Verdict Scale
             </p>
             <h2 className="reveal mt-2 text-4xl sm:text-5xl font-extrabold tracking-tight text-white">
               Simple Own Ratings
             </h2>
-            <p className="reveal mt-3 text-sm sm:text-base text-slate-400 leading-relaxed">
+            <p className="reveal mt-3 text-sm sm:text-base text-[#c4b1be] leading-relaxed">
               Every game on Fluid Flow receives one clear verdict alongside Story, Graphics, and Action scores and tailored game suggestions.
             </p>
           </div>
 
-          <div className="reveal flex flex-wrap items-center gap-3 rounded-2xl border border-[#1e2e25] bg-[#0d1410] px-4 py-3 shrink-0">
-            <span className="text-xs font-medium text-[#9ca3af]">
+          <div className="reveal flex flex-wrap items-center gap-3 rounded-2xl border border-[#3b1646]/75 bg-[#0a0510]/80 backdrop-blur-md px-4 py-3 shrink-0">
+            <span className="text-xs font-medium text-[#c4b1be]">
               {showActionRule ? 'Showing Action Rule' : 'Showing 0–10 Score'}
             </span>
             <button
@@ -98,29 +98,29 @@ export function PricingSection() {
               aria-checked={showActionRule}
               aria-label="Toggle suggestion rules view"
               onClick={() => setShowActionRule((prev) => !prev)}
-              className={`relative h-6 w-11 rounded-full border border-[#1e2e25] transition-colors cursor-pointer ${
-                showActionRule ? 'bg-[#10b981]' : 'bg-[#131d17]'
+              className={`relative h-6 w-11 rounded-full border border-[#3b1646]/80 transition-colors cursor-pointer ${
+                showActionRule ? 'bg-[#ff1f5a]' : 'bg-[#1b0d26]'
               }`}
             >
               <span
                 id="toggle-knob"
-                className="toggle-knob absolute left-0.5 top-0.5 h-[18px] w-[18px] rounded-full bg-[#f9fafb] shadow"
+                className="toggle-knob absolute left-0.5 top-0.5 h-[18px] w-[18px] rounded-full bg-[#f6e2e8] shadow"
                 style={{ transform: showActionRule ? 'translateX(20px)' : 'translateX(0)' }}
               />
             </button>
-            <span className="text-xs font-semibold text-[#f9fafb]">Show Suggestion Action</span>
+            <span className="text-xs font-semibold text-[#f6e2e8]">Show Suggestion Action</span>
           </div>
         </div>
 
         {/* Continuous 0-10 Verdict Scale Bar */}
-        <div className="reveal mt-10 rounded-2xl border border-[#1e2e25] bg-[#0d1410] p-4 sm:p-5 shadow-[0_0_20px_-5px_rgba(16,185,129,0.08)]">
-          <div className="flex items-center justify-between text-[11px] font-semibold text-[#9ca3af]">
+        <div className="reveal mt-10 rounded-2xl border border-[#3b1646]/70 bg-[#0a0510]/80 backdrop-blur-md p-4 sm:p-5 shadow-[0_0_20px_-5px_rgba(255,31,90,0.1)]">
+          <div className="flex items-center justify-between text-[11px] font-semibold text-[#c4b1be]">
             <span>0.0 · Time Waste</span>
             <span>6.5 · Okish Cutoff</span>
             <span>8.5 · Perfect Cutoff</span>
             <span>10.0</span>
           </div>
-          <div className="mt-2.5 flex h-2.5 w-full overflow-hidden rounded-full bg-[#060a08]">
+          <div className="mt-2.5 flex h-2.5 w-full overflow-hidden rounded-full bg-[#06030a]">
             <div className="h-full bg-rose-500/75" style={{ width: '65%' }} title="Time Waste: Below 6.5" />
             <div className="h-full bg-[#f59e0b]/85" style={{ width: '20%' }} title="Okish: 6.5 - 8.4" />
             <div
@@ -141,13 +141,13 @@ export function PricingSection() {
             return (
               <article
                 key={tier.name}
-                className={`reveal group relative overflow-hidden rounded-2xl border bg-[#0d1410] p-6 sm:p-7 shadow-[0_0_20px_-5px_rgba(16,185,129,0.08)] hover:-translate-y-1.5 transition-all duration-300 ${meta.accentBorder}`}
+                className={`reveal group relative overflow-hidden rounded-2xl border bg-[#0a0510]/80 backdrop-blur-md p-6 sm:p-7 shadow-[0_0_20px_-5px_rgba(255,31,90,0.08)] hover:-translate-y-1.5 transition-all duration-300 ${meta.accentBorder}`}
                 style={meta.surfaceStyle}
               >
                 {meta.surfaceStyle && (
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#060a08]/90 via-[#060a08]/45 to-transparent"
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050309]/85 via-[#050309]/40 to-transparent"
                   />
                 )}
                 <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start lg:items-center">
@@ -155,27 +155,27 @@ export function PricingSection() {
                   <div className="lg:col-span-4">
                     <div className="flex items-center gap-2">
                       <span className={`h-2.5 w-2.5 rounded-full ${meta.accentDot}`} aria-hidden="true" />
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-[#9ca3af]">
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-[#c4b1be]">
                         {meta.rankLabel}
                       </span>
                     </div>
 
                     <div className="mt-2 flex flex-wrap items-baseline justify-between lg:block gap-3">
-                      <h3 className="text-2xl font-extrabold text-[#f9fafb] group-hover:text-[#34d399] transition-colors">
+                      <h3 className="text-2xl font-extrabold text-[#f6e2e8] group-hover:text-white transition-colors">
                         {tier.name}
                       </h3>
                       <p className="lg:mt-2 flex items-baseline gap-1.5">
                         <span
                           key={`${tier.name}-${showActionRule ? 'action' : 'score'}`}
-                          className={`price-pop inline-flex items-center rounded-lg border border-white/10 bg-[#060a08]/75 px-2.5 py-0.5 text-2xl sm:text-3xl font-black tabular-nums ${meta.accentText}`}
+                          className={`price-pop inline-flex items-center rounded-lg border border-white/10 bg-[#07030c]/80 px-2.5 py-0.5 text-2xl sm:text-3xl font-black tabular-nums ${meta.accentText}`}
                         >
                           {display.headline}
                         </span>
-                        {!showActionRule && <span className="text-xs font-semibold text-[#9ca3af]">/10</span>}
+                        {!showActionRule && <span className="text-xs font-semibold text-[#c4b1be]">/10</span>}
                       </p>
                     </div>
 
-                    <p className="mt-2 text-xs text-[#9ca3af]">{display.subtext}</p>
+                    <p className="mt-2 text-xs text-[#c4b1be]">{display.subtext}</p>
 
                     <div className="mt-3.5 h-1.5 w-full rounded-full bg-white/5 relative overflow-hidden">
                       <div
@@ -186,11 +186,11 @@ export function PricingSection() {
                   </div>
 
                   {/* Story, Graphics & Action Rubric Breakdown */}
-                  <div className="lg:col-span-5 lg:border-l lg:border-[#1e2e25] lg:pl-6">
-                    <p className="text-[11px] font-bold uppercase tracking-wider text-[#9ca3af]">
+                  <div className="lg:col-span-5 lg:border-l lg:border-[#3b1646]/65 lg:pl-6">
+                    <p className="text-[11px] font-bold uppercase tracking-wider text-[#c4b1be]">
                       How Story, Graphics &amp; Action Score Here
                     </p>
-                    <ul className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-2.5 text-xs sm:text-sm text-[#f9fafb]/85">
+                    <ul className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-2.5 text-xs sm:text-sm text-[#f6e2e8]/88">
                       {tier.features.map((feat) => (
                         <li key={feat} className="flex items-start gap-2 leading-snug">
                           <span
@@ -204,13 +204,13 @@ export function PricingSection() {
                   </div>
 
                   {/* Real Examples & Verdict Action */}
-                  <div className="lg:col-span-3 flex flex-col sm:flex-row lg:flex-col items-start sm:items-center lg:items-end justify-between gap-4 lg:border-l lg:border-[#1e2e25] lg:pl-6">
+                  <div className="lg:col-span-3 flex flex-col sm:flex-row lg:flex-col items-start sm:items-center lg:items-end justify-between gap-4 lg:border-l lg:border-[#3b1646]/65 lg:pl-6">
                     {examples.length > 0 && (
                       <div className="lg:text-right">
-                        <p className="text-[10px] font-bold uppercase tracking-wider text-[#9ca3af]">
+                        <p className="text-[10px] font-bold uppercase tracking-wider text-[#c4b1be]">
                           Rated Examples
                         </p>
-                        <p className="mt-1 text-xs font-medium text-[#f9fafb]/85">
+                        <p className="mt-1 text-xs font-medium text-[#f6e2e8]/88">
                           {examples.join(' · ')}
                         </p>
                       </div>
@@ -221,7 +221,7 @@ export function PricingSection() {
                       className={`inline-flex items-center justify-center gap-1.5 rounded-xl px-4 py-2.5 text-xs sm:text-sm font-semibold transition-all whitespace-nowrap ${
                         tier.popular
                           ? 'btn-emerald-preserve text-white group-hover:brightness-110'
-                          : 'border border-[#1e2e25] bg-[#131d17] text-[#f9fafb] hover:bg-[#131d17] hover:border-[#34d399]/60 group-hover:text-[#34d399]'
+                          : 'border border-[#3b1646]/80 bg-[#140a1f]/85 text-[#f6e2e8] hover:bg-[#1e0d2e] hover:border-[#ff1f5a]/60 group-hover:text-[#ff5c8a]'
                       }`}
                     >
                       <span>{tier.ctaLabel}</span>

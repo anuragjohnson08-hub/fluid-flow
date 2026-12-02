@@ -64,7 +64,7 @@ export function FeaturesSection() {
       id="features"
       className="px-4 py-20 scroll-mt-24"
       style={{
-        background: 'linear-gradient(180deg,transparent,rgba(255,255,255,.04) 30%,transparent)',
+        background: 'linear-gradient(180deg, transparent, rgba(255, 31, 90, 0.05) 30%, transparent)',
       }}
     >
       <div className="mx-auto max-w-5xl">
@@ -82,17 +82,17 @@ export function FeaturesSection() {
             return (
               <div
                 key={feat.title}
-                className="reveal group relative overflow-hidden rounded-2xl border border-[#262626] bg-[#0b0b0b] p-6 shadow-[0_0_20px_-5px_rgba(255,255,255,0.05),0_24px_48px_-12px_rgba(0,0,0,0.85)] hover:-translate-y-1.5 hover:border-white/50 hover:bg-[#161616] hover:shadow-[0_0_24px_rgba(255,255,255,0.18)] transition-all duration-300"
+                className="reveal group relative overflow-hidden rounded-2xl border border-[#3b1646]/70 bg-[#0a0510]/80 backdrop-blur-md p-6 shadow-[0_0_20px_-5px_rgba(255,31,90,0.08),0_24px_48px_-12px_rgba(5,3,9,0.85)] hover:-translate-y-1.5 hover:border-[#ff1f5a]/55 hover:bg-[#140a1f]/85 hover:shadow-[0_0_26px_rgba(255,31,90,0.22)] transition-all duration-300"
               >
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#000000]/85 via-transparent to-transparent"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050309]/85 via-transparent to-transparent"
                 />
-                <p className="relative z-10 flex items-center gap-2.5 rounded-xl border border-[#262626] bg-[#060606]/85 px-3.5 py-2.5 text-sm font-bold text-white group-hover:border-white/35 group-hover:bg-white/10 group-hover:text-white transition-colors">
-                  <Icon className="h-4 w-4 shrink-0 text-white" aria-hidden="true" />
+                <p className="relative z-10 flex items-center gap-2.5 rounded-xl border border-[#3b1646]/70 bg-[#080410]/80 px-3.5 py-2.5 text-sm font-bold text-[#f6e2e8] group-hover:border-[#ff5c8a]/40 group-hover:bg-[#ff1f5a]/10 group-hover:text-white transition-colors">
+                  <Icon className="h-4 w-4 shrink-0 text-[#ff5c8a]" aria-hidden="true" />
                   <span>{feat.title}</span>
                 </p>
-                <p className="relative z-10 mt-3.5 px-1 text-sm leading-relaxed text-[#a3a3a3] group-hover:text-white/90 transition-colors">
+                <p className="relative z-10 mt-3.5 px-1 text-sm leading-relaxed text-[#c4b1be] group-hover:text-[#f6e2e8]/95 transition-colors">
                   {feat.desc}
                 </p>
               </div>
