@@ -25,6 +25,13 @@ import {
   removeRecentSearch,
   saveRecentSearches,
 } from './utils/recentSearches';
+import {
+  getThemeMeta,
+  loadThemeMode,
+  saveThemeMode,
+  toggleThemeMode,
+  type ThemeMode,
+} from './utils/themeMode';
 
 const NEBULA_BACKGROUND_PARAMS = { planetX: 0.74, planetY: 0.2 };
 
@@ -41,6 +48,21 @@ export default function App() {
   const [recentSearches, setRecentSearches] = useState<string[]>(() => loadRecentSearches());
   const [termsOpen, setTermsOpen] = useState(true);
   const [packetOrigin, setPacketOrigin] = useState<PacketOriginRect | null>(null);
+  const [themeMode, setThemeMode] = useState<ThemeMode>(() => loadThemeMode());
+
+  const handleToggleTheme = useCallback(() => {
+    setThemeMode((prev) => toggleThemeMode(prev));
+  }, []);
+
+  useEffect(() => {
+    const meta = getThemeMeta(themeMode);
+    document.documentElement.dataset.theme = themeMode;
+    const themeMetaEl = document.querySelector('meta[name="theme-color"]');
+    if (themeMetaEl) {
+      themeMetaEl.setAttribute('content', meta.themeColor);
+    }
+    saveThemeMode(themeMode);
+  }, [themeMode]);
 
   const visibleKeywords = useMemo(
     () => filterKeywords(query, undefined, activeCategory),
@@ -198,8 +220,6 @@ export default function App() {
     const updateMouseTracker = () => {
       rafId = 0;
       root.setAttribute('data-site-mouse-active', 'true');
-      root.style.setProperty('--site-mx', `${lastX.toFixed(1)}px`);
-      root.style.setProperty('--site-my', `${lastY.toFixed(1)}px`);
 
       const cards = document.querySelectorAll<HTMLElement>('.logo-glow-card');
       cards.forEach((card) => {
@@ -233,13 +253,15 @@ export default function App() {
   return (
     <>
       <AppLoader />
-      <HalftoneNebula
-        preset="crimson"
-        params={NEBULA_BACKGROUND_PARAMS}
-        height="100%"
-        globalPointer
-        className="fixed inset-0 z-0 pointer-events-none"
-      />
+      {themeMode === 'nebula' && (
+        <HalftoneNebula
+          preset="crimson"
+          params={NEBULA_BACKGROUND_PARAMS}
+          height="100%"
+          globalPointer
+          className="fixed inset-0 z-0 pointer-events-none"
+        />
+      )}
 
       <SiteHeader
         isMobile={isMobile}
@@ -258,18 +280,21 @@ export default function App() {
         onClearRecentSearches={handleClearRecentSearches}
         activePage={activePage}
         onNavigateHome={navigateToHome}
+        themeMode={themeMode}
+        onToggleTheme={handleToggleTheme}
       />
 
       {packetOrigin && (
         <PacketCardTransition
           originRect={packetOrigin}
+          themeMode={themeMode}
           onComplete={handlePacketComplete}
         />
       )}
 
       <main className="relative z-10">
         {activePage === 'reviews' ? (
-          <ReviewDeckSection onBackHome={() => navigateToHome()} />
+          <ReviewDeckSection themeMode={themeMode} onBackHome={() => navigateToHome()} />
         ) : (
           <>
             <HeroDashboard
@@ -287,12 +312,13 @@ export default function App() {
               onRemoveRecentSearch={handleRemoveRecentSearch}
               onClearRecentSearches={handleClearRecentSearches}
               onOpenReviews={navigateToReviews}
+              themeMode={themeMode}
             />
-            <LogosAndBento />
-            <FeaturesSection />
-            <ClientTestimonial />
+            <LogosAndBento themeMode={themeMode} />
+            <FeaturesSection themeMode={themeMode} />
+            <ClientTestimonial themeMode={themeMode} />
             <PricingSection />
-            <WaitlistSection />
+            <WaitlistSection themeMode={themeMode} />
           </>
         )}
       </main>

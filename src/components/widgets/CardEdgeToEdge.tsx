@@ -135,19 +135,19 @@ export function CardEdgeToEdge({ onAccept, onDecline }: CardEdgeToEdgeProps = {}
           <CardDescription>
             Please read this absurdly long test-site disclaimer and solo-dev rant before entering Fluid Flow.
           </CardDescription>
-          <div className="flex items-center justify-between pt-1 text-[11px] text-[#c4b1be] tabular-nums">
+          <div className="font-mono-tech flex items-center justify-between pt-1 text-[11px] text-[#d8c7d4] black:text-neutral-400">
             <span>Clauses 1–8 · Test Sandbox Notice</span>
-            <span data-testid="terms-scroll-percent" className="text-[#ff5c8a] font-medium">
+            <span data-testid="terms-scroll-percent" className="text-[#ff6b98] black:text-emerald-400 font-medium">
               {scrollState.percent}% read
             </span>
           </div>
         </CardHeader>
 
         <CardContent className="-mb-(--card-spacing)">
-          <div className="relative -mx-(--card-spacing) border-t border-[#3b1646]/70 bg-[#050309]/45">
+          <div className="relative -mx-(--card-spacing) border-t border-[#3b1646]/70 bg-[#050309]/45 black:border-white/10 black:bg-black/55">
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 top-0 z-20 h-[2px] origin-left bg-gradient-to-r from-[#c01245] via-[#ff1f5a] to-[#f6e2e8] transition-transform duration-100 ease-out"
+              className="pointer-events-none absolute inset-x-0 top-0 z-20 h-[2px] origin-left bg-gradient-to-r from-[#c01245] via-[#ff1f5a] to-[#f6e2e8] black:from-emerald-600 black:via-emerald-400 black:to-white transition-transform duration-100 ease-out"
               style={{ transform: `scaleX(${Math.max(0.06, scrollState.progress)})` }}
             />
             <div

@@ -4,17 +4,21 @@ import {
   computePacketCardFrame,
   type PacketOriginRect,
 } from '../../utils/appRoute';
+import type { ThemeMode } from '../../utils/themeMode';
 import { ReviewDeckSection } from '../sections/ReviewDeckSection';
 
 interface PacketCardTransitionProps {
   originRect: PacketOriginRect;
+  themeMode?: ThemeMode;
   onComplete: () => void;
 }
 
 export function PacketCardTransition({
   originRect,
+  themeMode = 'nebula',
   onComplete,
 }: PacketCardTransitionProps) {
+  const isBlack = themeMode === 'black';
   const backdropRef = useRef<HTMLDivElement | null>(null);
   const cardRef = useRef<HTMLDivElement | null>(null);
   const innerRef = useRef<HTMLDivElement | null>(null);
@@ -55,10 +59,14 @@ export function PacketCardTransition({
           frame.clipBottomPx > 0.5
             ? `inset(0px 0px ${frame.clipBottomPx.toFixed(1)}px 0px round ${frame.borderRadius.toFixed(1)}px)`
             : 'none';
-        card.style.borderColor = `rgba(255, 92, 138, ${(0.36 * frame.borderOpacity).toFixed(3)})`;
+        card.style.borderColor = isBlack
+          ? `rgba(255, 255, 255, ${(0.24 * frame.borderOpacity).toFixed(3)})`
+          : `rgba(255, 92, 138, ${(0.36 * frame.borderOpacity).toFixed(3)})`;
         card.style.boxShadow =
           frame.borderOpacity > 0.02
-            ? `0 28px 80px -12px rgba(5, 3, 9, ${(0.9 * frame.borderOpacity).toFixed(3)}), 0 0 38px -8px rgba(255, 31, 90, ${(0.42 * frame.borderOpacity).toFixed(3)})`
+            ? isBlack
+              ? `0 28px 80px -12px rgba(0, 0, 0, ${(0.94 * frame.borderOpacity).toFixed(3)}), 0 0 32px -8px rgba(255, 255, 255, ${(0.18 * frame.borderOpacity).toFixed(3)})`
+              : `0 28px 80px -12px rgba(5, 3, 9, ${(0.9 * frame.borderOpacity).toFixed(3)}), 0 0 38px -8px rgba(255, 31, 90, ${(0.42 * frame.borderOpacity).toFixed(3)})`
             : 'none';
       }
 
@@ -99,7 +107,7 @@ export function PacketCardTransition({
     return () => {
       if (rafId !== 0) cancelAnimationFrame(rafId);
     };
-  }, [originRect]);
+  }, [originRect, isBlack]);
 
   useEffect(() => {
     const prevOverflow = document.body.style.overflow;
@@ -117,7 +125,7 @@ export function PacketCardTransition({
     >
       <div
         ref={backdropRef}
-        className="absolute inset-0 bg-[#050309]/90 backdrop-blur-[3px]"
+        className="absolute inset-0 bg-[#050309]/90 black:bg-black/92 backdrop-blur-[3px]"
         style={{ opacity: 0.08 }}
       />
 
@@ -125,7 +133,7 @@ export function PacketCardTransition({
         ref={cardRef}
         data-testid="packet-card-portal"
         data-phase="pull"
-        className="fixed overflow-hidden border bg-[#050309]"
+        className="fixed overflow-hidden border bg-[#050309] black:bg-black"
         style={{
           left: `${originRect.left}px`,
           top: `${originRect.top}px`,
@@ -137,7 +145,7 @@ export function PacketCardTransition({
         }}
       >
         <div
-          className="pointer-events-none absolute inset-x-0 top-0 z-20 h-px bg-gradient-to-r from-transparent via-[#ff5c8a]/75 to-transparent"
+          className="pointer-events-none absolute inset-x-0 top-0 z-20 h-px bg-gradient-to-r from-transparent via-[#ff5c8a]/75 black:via-white/50 to-transparent"
           aria-hidden="true"
         />
         <div
@@ -148,16 +156,18 @@ export function PacketCardTransition({
             transformOrigin: 'top left',
             willChange: 'transform',
           }}
-          className="relative overflow-hidden bg-[#050309]"
+          className="relative overflow-hidden bg-[#050309] black:bg-black"
         >
           <div
             className="pointer-events-none absolute inset-0"
             style={{
-              background: 'radial-gradient(ellipse at bottom, #1e0a26 0%, #050309 100%)',
+              background: isBlack
+                ? 'radial-gradient(ellipse at bottom, #111114 0%, #000000 100%)'
+                : 'radial-gradient(ellipse at bottom, #1e0a26 0%, #050309 100%)',
             }}
           />
           <div className="relative z-10">
-            <ReviewDeckSection preview />
+            <ReviewDeckSection preview themeMode={themeMode} />
           </div>
         </div>
       </div>

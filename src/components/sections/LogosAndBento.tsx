@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties, type MouseEvent } from 'react';
 import { REVIEW_API_PROVIDERS } from '../../data/reviewApis';
 import { buildWallWavePath } from '../../utils/bentoWave';
+import type { ThemeMode } from '../../utils/themeMode';
 
 const INITIAL_TOP_WAVE = buildWallWavePath({
   startX: 112,
@@ -115,7 +116,8 @@ const CREDIT_FLOAT_MOTION = [
   { offsetClass: 'sm:translate-y-1', dur: '6.4s', delay: '-2.1s', x: '-2px', y: '-4px', featured: false },
 ] as const;
 
-export function LogosAndBento() {
+export function LogosAndBento({ themeMode = 'nebula' }: { themeMode?: ThemeMode }) {
+  const isBlack = themeMode === 'black';
   const sectionRef = useRef<HTMLElement | null>(null);
   const creditsStageRef = useRef<HTMLDivElement | null>(null);
   const suggestWrapRef = useRef<HTMLDivElement | null>(null);
@@ -256,19 +258,19 @@ export function LogosAndBento() {
         }`}
       >
         <div className="relative z-10 mx-auto max-w-4xl reveal">
-          <p className="text-center text-sm text-[#c4b1be]">
+          <p className="text-center text-sm text-[#d8c7d4] black:text-neutral-400 nebula-copy">
             Everything Fluid Flow tracks across every game review
           </p>
           <div id="logos" className="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-4">
             {LOGOS.map((logo) => (
               <div
                 key={logo.name}
-                className="logo-glow-card relative flex items-center justify-center gap-2.5 overflow-hidden rounded-xl border border-[#3b1646]/70 bg-[#0a0510]/80 backdrop-blur-md px-4 py-5 text-[#c4b1be] opacity-95 hover:-translate-y-1.5 hover:opacity-100 hover:text-[#f6e2e8] hover:bg-[#140920]/85 hover:border-[#ff1f5a]/55 hover:shadow-[0_0_24px_rgba(255,31,90,0.22)] transition-all duration-300"
+                className="logo-glow-card relative flex items-center justify-center gap-2.5 overflow-hidden rounded-xl border border-[#3b1646]/70 bg-[#0a0510]/80 backdrop-blur-md px-4 py-5 text-[#d8c7d4] opacity-95 hover:-translate-y-1.5 hover:opacity-100 hover:text-white hover:bg-[#140920]/85 hover:border-[#ff1f5a]/55 hover:shadow-[0_0_24px_rgba(255,31,90,0.22)] black:border-white/12 black:bg-[#09090b]/92 black:text-neutral-300 black:hover:bg-[#111114] black:hover:border-white/30 black:hover:shadow-[0_0_24px_rgba(255,255,255,0.08)] transition-all duration-300"
               >
                 <svg viewBox="0 0 24 24" className="relative z-10 h-5 w-5 shrink-0" aria-hidden="true">
                   {logo.mark}
                 </svg>
-                <span className="relative z-10 text-sm font-bold tracking-tight">{logo.name}</span>
+                <span className="relative z-10 text-sm font-semibold tracking-tight">{logo.name}</span>
               </div>
             ))}
           </div>
@@ -277,13 +279,13 @@ export function LogosAndBento() {
 
       <section id="bento" className="px-4 py-16 scroll-mt-24">
         <div className="mx-auto max-w-5xl">
-          <h2 className="reveal mx-auto max-w-2xl text-center font-['Plus_Jakarta_Sans',sans-serif] text-3xl sm:text-4xl font-bold tracking-tight text-white leading-snug">
+          <h2 className="reveal mx-auto max-w-2xl text-center font-display nebula-heading text-3xl sm:text-4xl font-semibold tracking-tight text-white leading-tight">
             All game reviews in one stop, paired with honest ratings and tailored suggestions.
           </h2>
 
           <div className="mt-14 grid grid-cols-1 lg:grid-cols-3 gap-5">
-            <article className="reveal group relative rounded-2xl border border-[#3b1646]/70 bg-[#0a0510]/80 backdrop-blur-md p-6 shadow-[0_0_20px_-5px_rgba(255,31,90,0.08)] hover:-translate-y-1.5 hover:border-[#ff1f5a]/55 hover:shadow-[0_0_26px_rgba(255,31,90,0.2)] transition-all duration-300 overflow-hidden">
-              <div className="flex h-44 items-center justify-center rounded-xl border border-[#3b1646]/65 bg-[#07030c]/80 p-2">
+            <article className="reveal group relative rounded-2xl border border-[#3b1646]/70 bg-[#0a0510]/80 backdrop-blur-md p-6 shadow-[0_0_20px_-5px_rgba(255,31,90,0.08)] hover:-translate-y-1.5 hover:border-[#ff1f5a]/55 hover:shadow-[0_0_26px_rgba(255,31,90,0.2)] black:border-white/12 black:bg-[#09090b]/92 black:shadow-none black:hover:border-white/30 black:hover:shadow-[0_0_24px_rgba(255,255,255,0.08)] transition-all duration-300 overflow-hidden">
+              <div className="flex h-44 items-center justify-center rounded-xl border border-[#3b1646]/65 bg-[#07030c]/80 black:border-white/10 black:bg-[#050507] p-2">
                 <svg
                   viewBox="0 0 280 150"
                   className="h-40 w-full max-w-[280px]"
@@ -305,14 +307,14 @@ export function LogosAndBento() {
                     </linearGradient>
                   </defs>
 
-                  <ellipse cx="64" cy="128" rx="44" ry="7" fill="#ff1f5a" opacity=".2" />
+                  <ellipse cx="64" cy="128" rx="44" ry="7" fill={isBlack ? '#10b981' : '#ff1f5a'} opacity=".2" />
 
                   <g transform="rotate(-90 64 74)">
                     <circle
                       cx="64"
                       cy="74"
                       r="40"
-                      fill="#090410"
+                      fill={isBlack ? '#09090b' : '#090410'}
                       stroke="rgba(255,255,255,0.06)"
                       strokeWidth="9"
                     />
@@ -380,7 +382,7 @@ export function LogosAndBento() {
                       width="142"
                       height="30"
                       rx="8"
-                      fill="#090410"
+                      fill={isBlack ? '#09090b' : '#090410'}
                       stroke="rgba(52,211,153,0.4)"
                       strokeWidth="1"
                     />
@@ -405,7 +407,7 @@ export function LogosAndBento() {
                       width="142"
                       height="30"
                       rx="8"
-                      fill="#090410"
+                      fill={isBlack ? '#09090b' : '#090410'}
                       stroke="rgba(251,191,36,0.38)"
                       strokeWidth="1"
                     />
@@ -430,7 +432,7 @@ export function LogosAndBento() {
                       width="142"
                       height="30"
                       rx="8"
-                      fill="#090410"
+                      fill={isBlack ? '#09090b' : '#090410'}
                       stroke="rgba(251,113,133,0.38)"
                       strokeWidth="1"
                     />
@@ -451,24 +453,25 @@ export function LogosAndBento() {
                   </g>
                 </svg>
               </div>
-              <h3 className="mt-5 text-base font-bold text-[#f6e2e8] group-hover:text-white transition-colors">
+              <h3 className="mt-5 text-base font-bold text-[#f6e2e8] black:text-white group-hover:text-white transition-colors">
                 Simple own rating
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-[#c4b1be]">
+              <p className="mt-2 text-sm leading-relaxed text-[#d8c7d4] black:text-neutral-400">
                 No confusing decimals. Every game gets a direct verdict: Perfect, Okish, or Time Waste.
               </p>
             </article>
 
             <article
-              className="reveal group relative lg:col-span-2 rounded-2xl border border-[#3b1646]/75 backdrop-blur-md p-6 shadow-[0_0_20px_-5px_rgba(255,31,90,0.1)] hover:-translate-y-1.5 hover:border-[#ff1f5a]/55 hover:shadow-[0_0_26px_rgba(255,31,90,0.22)] transition-all duration-300 overflow-hidden"
+              className="reveal group relative lg:col-span-2 rounded-2xl border border-[#3b1646]/75 backdrop-blur-md p-6 shadow-[0_0_20px_-5px_rgba(255,31,90,0.1)] hover:-translate-y-1.5 hover:border-[#ff1f5a]/55 hover:shadow-[0_0_26px_rgba(255,31,90,0.22)] black:border-white/12 black:shadow-none black:hover:border-white/30 black:hover:shadow-[0_0_24px_rgba(255,255,255,0.08)] transition-all duration-300 overflow-hidden"
               style={{
-                background:
-                  'linear-gradient(135deg, rgba(28, 11, 38, 0.84) 0%, rgba(11, 5, 18, 0.84) 55%, rgba(5, 3, 9, 0.88) 100%)',
+                background: isBlack
+                  ? 'linear-gradient(135deg, rgba(20, 20, 24, 0.92) 0%, rgba(10, 10, 12, 0.94) 55%, rgba(5, 5, 7, 0.96) 100%)'
+                  : 'linear-gradient(135deg, rgba(28, 11, 38, 0.84) 0%, rgba(11, 5, 18, 0.84) 55%, rgba(5, 3, 9, 0.88) 100%)',
               }}
             >
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050309]/85 via-[#050309]/35 to-transparent"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050309]/85 via-[#050309]/35 to-transparent black:from-black/85 black:via-black/35"
               />
               <div
                 className="absolute -right-16 -top-16 h-56 w-56 rounded-full glow-backdrop pointer-events-none"
@@ -477,7 +480,7 @@ export function LogosAndBento() {
               <div
                 ref={creditsStageRef}
                 data-testid="review-apis-panel"
-                className={`credit-float-stage relative overflow-hidden rounded-xl border border-[#3b1646]/70 bg-[#07030c]/85 px-4 py-3.5 ${
+                className={`credit-float-stage relative overflow-hidden rounded-xl border border-[#3b1646]/70 bg-[#07030c]/85 black:border-white/10 black:bg-[#050507]/95 px-4 py-3.5 ${
                   creditsVisible ? 'is-visible' : ''
                 }`}
               >
@@ -485,16 +488,17 @@ export function LogosAndBento() {
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-0 opacity-70"
                   style={{
-                    background:
-                      'radial-gradient(ellipse 65% 55% at 50% 52%, rgba(255, 31, 90, 0.12), transparent 72%)',
+                    background: isBlack
+                      ? 'radial-gradient(ellipse 65% 55% at 50% 52%, rgba(52, 211, 153, 0.08), transparent 72%)'
+                      : 'radial-gradient(ellipse 65% 55% at 50% 52%, rgba(255, 31, 90, 0.12), transparent 72%)',
                   }}
                 />
 
-                <div className="relative z-10 flex items-center justify-between gap-2 pb-2.5 border-b border-[#3b1646]/75">
-                  <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#ff5c8a] whitespace-nowrap">
+                <div className="relative z-10 flex items-center justify-between gap-2 pb-2.5 border-b border-[#3b1646]/75 black:border-white/10">
+                  <span className="font-mono-tech text-[10px] font-semibold uppercase tracking-[0.14em] text-[#ff6b98] black:text-emerald-400 whitespace-nowrap">
                     Review Credits
                   </span>
-                  <span className="text-[10px] font-medium text-[#c4b1be] whitespace-nowrap">
+                  <span className="font-mono-tech text-[10px] font-medium text-[#d8c7d4] black:text-neutral-400 whitespace-nowrap">
                     {REVIEW_API_PROVIDERS.length} API Sources
                   </span>
                 </div>
@@ -531,51 +535,52 @@ export function LogosAndBento() {
                   })}
                 </div>
 
-                <p className="relative z-10 pt-2 border-t border-[#3b1646]/70 text-center text-[10px] text-[#c4b1be]">
+                <p className="relative z-10 pt-2 border-t border-[#3b1646]/70 black:border-white/10 text-center text-[10px] text-[#d8c7d4] black:text-neutral-400">
                   All game scores &amp; review snippets credited to their source APIs · Metacritic via RAWG
                 </p>
               </div>
-              <h3 className="relative z-10 mt-5 text-base font-bold text-[#f6e2e8] group-hover:text-white transition-colors">
+              <h3 className="relative z-10 mt-5 text-base font-bold text-[#f6e2e8] black:text-white group-hover:text-white transition-colors">
                 All game reviews in one stop
               </h3>
-              <p className="relative z-10 mt-2 text-sm leading-relaxed text-[#f6e2e8]/80">
+              <p className="relative z-10 mt-2 text-sm leading-relaxed text-[#d8c7d4] black:text-neutral-400">
                 Read full breakdowns, verdict tags, and score summaries side by side without bouncing between scattered sites.
               </p>
             </article>
 
             <article
-              className="reveal group relative lg:col-span-2 rounded-2xl border border-[#3b1646]/70 backdrop-blur-md p-6 shadow-[0_0_20px_-5px_rgba(255,31,90,0.08)] hover:-translate-y-1.5 hover:border-[#ff1f5a]/55 hover:shadow-[0_0_26px_rgba(255,31,90,0.2)] transition-all duration-300 overflow-hidden"
+              className="reveal group relative lg:col-span-2 rounded-2xl border border-[#3b1646]/70 backdrop-blur-md p-6 shadow-[0_0_20px_-5px_rgba(255,31,90,0.08)] hover:-translate-y-1.5 hover:border-[#ff1f5a]/55 hover:shadow-[0_0_26px_rgba(255,31,90,0.2)] black:border-white/12 black:shadow-none black:hover:border-white/30 black:hover:shadow-[0_0_24px_rgba(255,255,255,0.08)] transition-all duration-300 overflow-hidden"
               style={{
-                background:
-                  'linear-gradient(160deg, rgba(28, 11, 38, 0.84) 0%, rgba(11, 5, 18, 0.86) 60%)',
+                background: isBlack
+                  ? 'linear-gradient(160deg, rgba(20, 20, 24, 0.92) 0%, rgba(8, 8, 10, 0.96) 60%)'
+                  : 'linear-gradient(160deg, rgba(28, 11, 38, 0.84) 0%, rgba(11, 5, 18, 0.86) 60%)',
               }}
             >
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050309]/85 via-[#050309]/35 to-transparent"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050309]/85 via-[#050309]/35 to-transparent black:from-black/85 black:via-black/35"
               />
-              <div className="chart relative z-10 rounded-xl border border-[#3b1646]/70 bg-[#07030c]/85 p-5">
-                <p className="flex items-baseline gap-2 text-3xl font-extrabold text-[#f6e2e8]">
+              <div className="chart relative z-10 rounded-xl border border-[#3b1646]/70 bg-[#07030c]/85 black:border-white/10 black:bg-[#050507]/95 p-5">
+                <p className="font-mono-tech flex items-baseline gap-2.5 text-3xl font-bold text-white">
                   <span data-count="9.4" data-dec="1" data-suffix="/10">
                     9.4/10
                   </span>
-                  <span className="text-xs font-semibold text-[#ff5c8a]">Story · Graphics · Action</span>
+                  <span className="text-xs font-semibold text-[#ff6b98] black:text-emerald-400">Story · Graphics · Action</span>
                 </p>
                 <svg viewBox="0 0 560 150" className="mt-3 w-full" role="img" aria-label="Story, graphics, and action ratings chart">
                   <defs>
                     <linearGradient id="gd" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stopColor="#ff1f5a" stopOpacity=".42" />
-                      <stop offset="100%" stopColor="#ff1f5a" stopOpacity="0" />
+                      <stop offset="0%" stopColor={isBlack ? '#10b981' : '#ff1f5a'} stopOpacity=".42" />
+                      <stop offset="100%" stopColor={isBlack ? '#10b981' : '#ff1f5a'} stopOpacity="0" />
                     </linearGradient>
                   </defs>
                   <path
                     d="M0 35H560 M0 75H560 M0 115H560 M80 0V150 M200 0V150 M320 0V150 M440 0V150"
-                    stroke="rgba(246,226,232,.07)"
+                    stroke={isBlack ? 'rgba(255,255,255,.07)' : 'rgba(246,226,232,.07)'}
                   />
-                  <text x="4" y="30" fontSize="9" fill="#9e8798">
+                  <text x="4" y="30" fontSize="9" fill={isBlack ? '#71717a' : '#9e8798'}>
                     10
                   </text>
-                  <text x="4" y="70" fontSize="9" fill="#9e8798">
+                  <text x="4" y="70" fontSize="9" fill={isBlack ? '#71717a' : '#9e8798'}>
                     7.5
                   </text>
                   <path
@@ -587,23 +592,23 @@ export function LogosAndBento() {
                     className="line"
                     d="M0 122 C60 116 90 104 150 96 C210 88 240 98 300 74 C360 50 400 60 460 38 C505 22 540 20 560 16"
                     fill="none"
-                    stroke="#ff1f5a"
+                    stroke={isBlack ? '#34d399' : '#ff1f5a'}
                     strokeWidth="2.5"
                     strokeLinecap="round"
                   />
-                  <circle className="dot" cx="560" cy="16" r="4" fill="#f6e2e8" />
+                  <circle className="dot" cx="560" cy="16" r="4" fill={isBlack ? '#ffffff' : '#f6e2e8'} />
                 </svg>
               </div>
-              <h3 className="relative z-10 mt-5 text-base font-bold text-[#f6e2e8] group-hover:text-white transition-colors">
+              <h3 className="relative z-10 mt-5 text-base font-bold text-[#f6e2e8] black:text-white group-hover:text-white transition-colors">
                 Rated on Story, Graphics &amp; Action
               </h3>
-              <p className="relative z-10 mt-2 text-sm leading-relaxed text-[#c4b1be]">
+              <p className="relative z-10 mt-2 text-sm leading-relaxed text-[#d8c7d4] black:text-neutral-400">
                 Every title is scored on the three pillars players care about most: narrative depth, visual craft, and action feel.
               </p>
             </article>
 
-            <article className="reveal group relative rounded-2xl border border-[#3b1646]/70 bg-[#0a0510]/80 backdrop-blur-md p-6 shadow-[0_0_20px_-5px_rgba(255,31,90,0.08)] hover:-translate-y-1.5 hover:border-[#ff1f5a]/55 hover:shadow-[0_0_26px_rgba(255,31,90,0.2)] transition-all duration-300 overflow-hidden">
-              <div ref={suggestWrapRef} className="flex h-44 items-center justify-center rounded-xl border border-[#3b1646]/65 bg-[#07030c]/80 p-2">
+            <article className="reveal group relative rounded-2xl border border-[#3b1646]/70 bg-[#0a0510]/80 backdrop-blur-md p-6 shadow-[0_0_20px_-5px_rgba(255,31,90,0.08)] hover:-translate-y-1.5 hover:border-[#ff1f5a]/55 hover:shadow-[0_0_26px_rgba(255,31,90,0.2)] black:border-white/12 black:bg-[#09090b]/92 black:shadow-none black:hover:border-white/30 black:hover:shadow-[0_0_24px_rgba(255,255,255,0.08)] transition-all duration-300 overflow-hidden">
+              <div ref={suggestWrapRef} className="flex h-44 items-center justify-center rounded-xl border border-[#3b1646]/65 bg-[#07030c]/80 black:border-white/10 black:bg-[#050507] p-2">
                 <svg
                   viewBox="0 0 280 154"
                   className="h-40 w-full max-w-[280px]"
@@ -612,13 +617,13 @@ export function LogosAndBento() {
                 >
                   <defs>
                     <linearGradient id="suggestFlow" x1="0" y1="0" x2="1" y2="0">
-                      <stop offset="0%" stopColor="#c01245" stopOpacity="0.55" />
-                      <stop offset="50%" stopColor="#ff1f5a" stopOpacity="0.98" />
-                      <stop offset="100%" stopColor="#f6e2e8" stopOpacity="0.9" />
+                      <stop offset="0%" stopColor={isBlack ? '#059669' : '#c01245'} stopOpacity="0.55" />
+                      <stop offset="50%" stopColor={isBlack ? '#34d399' : '#ff1f5a'} stopOpacity="0.98" />
+                      <stop offset="100%" stopColor={isBlack ? '#ffffff' : '#f6e2e8'} stopOpacity="0.9" />
                     </linearGradient>
                     <linearGradient id="barFill" x1="0" y1="0" x2="1" y2="0">
-                      <stop offset="0%" stopColor="#c01245" />
-                      <stop offset="100%" stopColor="#ff5c8a" />
+                      <stop offset="0%" stopColor={isBlack ? '#059669' : '#c01245'} />
+                      <stop offset="100%" stopColor={isBlack ? '#34d399' : '#ff5c8a'} />
                     </linearGradient>
                   </defs>
 
@@ -661,14 +666,14 @@ export function LogosAndBento() {
                       width="104"
                       height="118"
                       rx="10"
-                      fill="#0a0510"
-                      stroke="rgba(255,92,138,0.35)"
+                      fill={isBlack ? '#09090b' : '#0a0510'}
+                      stroke={isBlack ? 'rgba(255,255,255,0.16)' : 'rgba(255,92,138,0.35)'}
                       strokeWidth="1"
                     />
                     <text
                       x="18"
                       y="33"
-                      fill="#c4b1be"
+                      fill={isBlack ? '#a1a1aa' : '#c4b1be'}
                       fontSize="7.5"
                       fontWeight="700"
                       letterSpacing="0.08em"
@@ -677,42 +682,42 @@ export function LogosAndBento() {
                     </text>
 
                     {/* Story */}
-                    <text x="18" y="48" fill="#f6e2e8" fontSize="9.5" fontWeight="600">
+                    <text x="18" y="48" fill={isBlack ? '#f4f4f5' : '#f6e2e8'} fontSize="9.5" fontWeight="600">
                       Story
                     </text>
-                    <text x="102" y="48" textAnchor="end" fill="#f6e2e8" fontSize="9.5" fontWeight="700">
+                    <text x="102" y="48" textAnchor="end" fill={isBlack ? '#f4f4f5' : '#f6e2e8'} fontSize="9.5" fontWeight="700">
                       9.2
                     </text>
-                    <rect x="18" y="53" width="84" height="4.5" rx="2.25" fill="rgba(255,92,138,0.12)" />
+                    <rect x="18" y="53" width="84" height="4.5" rx="2.25" fill={isBlack ? 'rgba(255,255,255,0.08)' : 'rgba(255,92,138,0.12)'} />
                     <rect x="18" y="53" width="74" height="4.5" rx="2.25" fill="url(#barFill)" />
 
                     {/* Graphics */}
-                    <text x="18" y="77" fill="#f6e2e8" fontSize="9.5" fontWeight="600">
+                    <text x="18" y="77" fill={isBlack ? '#f4f4f5' : '#f6e2e8'} fontSize="9.5" fontWeight="600">
                       Graphics
                     </text>
-                    <text x="102" y="77" textAnchor="end" fill="#f6e2e8" fontSize="9.5" fontWeight="700">
+                    <text x="102" y="77" textAnchor="end" fill={isBlack ? '#f4f4f5' : '#f6e2e8'} fontSize="9.5" fontWeight="700">
                       9.5
                     </text>
-                    <rect x="18" y="82" width="84" height="4.5" rx="2.25" fill="rgba(255,92,138,0.12)" />
+                    <rect x="18" y="82" width="84" height="4.5" rx="2.25" fill={isBlack ? 'rgba(255,255,255,0.08)' : 'rgba(255,92,138,0.12)'} />
                     <rect x="18" y="82" width="79" height="4.5" rx="2.25" fill="url(#barFill)" />
 
                     {/* Action */}
-                    <text x="18" y="106" fill="#f6e2e8" fontSize="9.5" fontWeight="600">
+                    <text x="18" y="106" fill={isBlack ? '#f4f4f5' : '#f6e2e8'} fontSize="9.5" fontWeight="600">
                       Action
                     </text>
                     <text x="102" y="106" textAnchor="end" fill="#ffffff" fontSize="9.5" fontWeight="700">
                       9.8
                     </text>
-                    <rect x="18" y="111" width="84" height="4.5" rx="2.25" fill="rgba(255,92,138,0.12)" />
+                    <rect x="18" y="111" width="84" height="4.5" rx="2.25" fill={isBlack ? 'rgba(255,255,255,0.08)' : 'rgba(255,92,138,0.12)'} />
                     <rect x="18" y="111" width="82" height="4.5" rx="2.25" fill="url(#barFill)" />
                   </g>
 
                   {/* Center match indicator node */}
-                  <circle cx="133" cy="77" r="10" fill="#0a0510" stroke="#ff5c8a" strokeWidth="1.25" />
+                  <circle cx="133" cy="77" r="10" fill={isBlack ? '#09090b' : '#0a0510'} stroke={isBlack ? '#34d399' : '#ff5c8a'} strokeWidth="1.25" />
                   <path
                     d="M129.5 77 H136.5 M134 74.2 L136.8 77 L134 79.8"
                     fill="none"
-                    stroke="#f6e2e8"
+                    stroke={isBlack ? '#ffffff' : '#f6e2e8'}
                     strokeWidth="1.5"
                     strokeLinecap="round"
                     strokeLinejoin="round"
@@ -727,27 +732,27 @@ export function LogosAndBento() {
                       width="118"
                       height="50"
                       rx="10"
-                      fill="#180b24"
-                      stroke="rgba(255,92,138,0.5)"
+                      fill={isBlack ? '#111114' : '#180b24'}
+                      stroke={isBlack ? 'rgba(52,211,153,0.45)' : 'rgba(255,92,138,0.5)'}
                       strokeWidth="1"
                     />
                     <text
                       x="164"
                       y="36"
-                      fill="#ff5c8a"
+                      fill={isBlack ? '#34d399' : '#ff5c8a'}
                       fontSize="7.5"
                       fontWeight="700"
                       letterSpacing="0.06em"
                     >
                       TOP MATCH
                     </text>
-                    <text x="262" y="36" textAnchor="end" fill="#f6e2e8" fontSize="8.5" fontWeight="800">
+                    <text x="262" y="36" textAnchor="end" fill={isBlack ? '#f4f4f5' : '#f6e2e8'} fontSize="8.5" fontWeight="800">
                       98%
                     </text>
                     <text x="164" y="51" fill="#FFFFFF" fontSize="11.5" fontWeight="700">
                       Sekiro
                     </text>
-                    <text x="164" y="63" fill="#c4b1be" fontSize="8">
+                    <text x="164" y="63" fill={isBlack ? '#a1a1aa' : '#c4b1be'} fontSize="8">
                       Action 9.8 · Story 9.0
                     </text>
 
@@ -758,36 +763,36 @@ export function LogosAndBento() {
                       width="118"
                       height="50"
                       rx="10"
-                      fill="#0a0510"
-                      stroke="rgba(255,92,138,0.28)"
+                      fill={isBlack ? '#09090b' : '#0a0510'}
+                      stroke={isBlack ? 'rgba(255,255,255,0.14)' : 'rgba(255,92,138,0.28)'}
                       strokeWidth="1"
                     />
                     <text
                       x="164"
                       y="96"
-                      fill="#c4b1be"
+                      fill={isBlack ? '#a1a1aa' : '#c4b1be'}
                       fontSize="7.5"
                       fontWeight="700"
                       letterSpacing="0.06em"
                     >
                       NEXT PICK
                     </text>
-                    <text x="262" y="96" textAnchor="end" fill="#f6e2e8" fontSize="8.5" fontWeight="800">
+                    <text x="262" y="96" textAnchor="end" fill={isBlack ? '#f4f4f5' : '#f6e2e8'} fontSize="8.5" fontWeight="800">
                       94%
                     </text>
                     <text x="164" y="111" fill="#FFFFFF" fontSize="11.5" fontWeight="700">
                       Lies of P
                     </text>
-                    <text x="164" y="123" fill="#c4b1be" fontSize="8">
+                    <text x="164" y="123" fill={isBlack ? '#a1a1aa' : '#c4b1be'} fontSize="8">
                       Graphics 9.4 · Action 9.2
                     </text>
                   </g>
                 </svg>
               </div>
-              <h3 className="mt-5 text-base font-bold text-[#f6e2e8] group-hover:text-white transition-colors">
+              <h3 className="mt-5 text-base font-bold text-[#f6e2e8] black:text-white group-hover:text-white transition-colors">
                 Game suggestions based on ratings
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-[#c4b1be]">
+              <p className="mt-2 text-sm leading-relaxed text-[#d8c7d4] black:text-neutral-400">
                 Get smart next-game picks matched directly to the Story, Graphics, and Action scores you love.
               </p>
             </article>

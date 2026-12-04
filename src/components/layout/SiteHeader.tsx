@@ -14,6 +14,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react
 import type { AppPage } from '../../utils/appRoute';
 import { getSectionScrollTarget } from '../../utils/appRoute';
 import type { KeywordRow, SearchCategoryId } from '../../utils/keywords';
+import { getThemeMeta, type ThemeMode } from '../../utils/themeMode';
 import { LiquidWaterSurface } from '../ui/liquid-glass-navbar';
 import { DynamicIsland } from '../widgets/DynamicIsland';
 
@@ -34,6 +35,8 @@ interface SiteHeaderProps {
   onClearRecentSearches: () => void;
   activePage?: AppPage;
   onNavigateHome?: (sectionId?: string) => void;
+  themeMode?: ThemeMode;
+  onToggleTheme?: () => void;
 }
 
 type DesktopMenuId = 'features' | 'developers' | 'company';
@@ -55,7 +58,11 @@ export function SiteHeader({
   onClearRecentSearches,
   activePage = 'home',
   onNavigateHome,
+  themeMode = 'nebula',
+  onToggleTheme,
 }: SiteHeaderProps) {
+  const themeMeta = getThemeMeta(themeMode);
+  const isBlack = themeMeta.isBlack;
   const [openMenu, setOpenMenu] = useState<DesktopMenuId | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeNavIndex, setActiveNavIndex] = useState(0);
@@ -221,30 +228,30 @@ export function SiteHeader({
     >
       <div
         ref={pillRef}
-        className="relative mx-auto flex max-w-[1080px] items-center justify-between gap-2 sm:gap-3 rounded-full border border-[#3b1646]/75 bg-[#09040f]/82 backdrop-blur-xl px-3 sm:px-4 py-2.5 shadow-[0_8px_40px_-12px_rgba(5,3,9,0.92),0_0_24px_-12px_rgba(255,31,90,0.22)]"
+        className="relative mx-auto flex max-w-[1080px] items-center justify-between gap-2 sm:gap-3 rounded-full border border-[#3b1646]/75 bg-[#09040f]/82 backdrop-blur-xl px-3 sm:px-4 py-2.5 shadow-[0_8px_40px_-12px_rgba(5,3,9,0.92),0_0_24px_-12px_rgba(255,31,90,0.22)] black:border-white/14 black:bg-[#09090b]/88 black:shadow-[0_8px_40px_-12px_rgba(0,0,0,0.95)]"
       >
         <div className="flex items-center gap-2.5 shrink-0">
           <a href="#/" className="flex items-center gap-2 shrink-0" aria-label="Fluid Flow home">
             <svg
-              className="h-7 w-7 shrink-0 rounded-full shadow-[0_0_14px_rgba(255,31,90,0.72)]"
+              className="h-7 w-7 shrink-0 rounded-full shadow-[0_0_14px_rgba(255,31,90,0.72)] black:shadow-[0_0_14px_rgba(52,211,153,0.45)]"
               viewBox="0 0 28 28"
               aria-hidden="true"
             >
               <defs>
                 <radialGradient id="orb-logo" cx=".35" cy=".3" r="1">
-                  <stop offset="0%" stopColor="#f6e2e8" />
-                  <stop offset="45%" stopColor="#ff1f5a" />
-                  <stop offset="100%" stopColor="#5c0d31" />
+                  <stop offset="0%" stopColor={isBlack ? '#ffffff' : '#f6e2e8'} />
+                  <stop offset="45%" stopColor={isBlack ? '#34d399' : '#ff1f5a'} />
+                  <stop offset="100%" stopColor={isBlack ? '#064e3b' : '#5c0d31'} />
                 </radialGradient>
               </defs>
               <circle cx="14" cy="14" r="12" fill="url(#orb-logo)" />
               <ellipse cx="10" cy="9" rx="4" ry="2.5" fill="#fff" opacity=".55" />
             </svg>
             <div className="leading-tight whitespace-nowrap">
-              <span className="block text-xs sm:text-sm font-bold text-[#f6e2e8]">
+              <span className="font-display block text-xs sm:text-sm font-semibold tracking-wide text-white">
                 Fluid Flow
               </span>
-              <span className="block text-[9px] font-medium text-[#c4b1be]">
+              <span className="block text-[9px] font-medium text-[#d8c7d4] black:text-neutral-400">
                 One-Stop Hub
               </span>
             </div>
@@ -252,32 +259,32 @@ export function SiteHeader({
 
           <a
             href="#bento"
-            className="hidden lg:inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-full border border-[#3b1646]/75 bg-[#12081c]/80 px-2.5 py-1 text-[10px] font-medium text-[#c4b1be] hover:border-[#ff1f5a]/55 hover:text-[#f6e2e8] transition-colors"
+            className="font-mono-tech hidden lg:inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-full border border-[#3b1646]/75 bg-[#12081c]/80 px-2.5 py-1 text-[10px] font-medium text-[#d8c7d4] hover:border-[#ff1f5a]/55 hover:text-[#f6e2e8] black:border-white/14 black:bg-[#111114]/90 black:text-neutral-300 black:hover:border-white/35 black:hover:text-white transition-colors"
           >
-            <span className="h-1.5 w-1.5 rounded-full bg-[#ff1f5a] shadow-[0_0_8px_rgba(255,31,90,0.85)]" />
+            <span className="h-1.5 w-1.5 rounded-full bg-[#ff1f5a] shadow-[0_0_8px_rgba(255,31,90,0.85)] black:bg-emerald-400 black:shadow-[0_0_8px_rgba(52,211,153,0.85)]" />
             <span>1.4K Rated</span>
           </a>
         </div>
 
         <div
-          className="flex md:hidden items-center gap-0.5 rounded-full border border-[#3b1646]/75 bg-[#12081c]/80 p-1 text-[10px] font-semibold text-[#c4b1be] shrink-0"
+          className="flex md:hidden items-center gap-0.5 rounded-full border border-[#3b1646]/75 bg-[#12081c]/80 p-1 text-[10px] font-semibold text-[#c4b1be] black:border-white/14 black:bg-[#111114]/90 black:text-neutral-400 shrink-0"
           aria-label="Quick mobile navigation"
         >
           <a
             href="#bento"
-            className="rounded-full px-2 py-0.5 text-[#f6e2e8] bg-[#2a0f32]/85 hover:text-white transition-colors"
+            className="rounded-full px-2 py-0.5 text-[#f6e2e8] bg-[#2a0f32]/85 hover:text-white black:text-white black:bg-white/14 transition-colors"
           >
             Reviews
           </a>
           <a
             href="#pricing"
-            className="hidden sm:inline-block rounded-full px-2 py-0.5 hover:text-[#f6e2e8] transition-colors"
+            className="hidden sm:inline-block rounded-full px-2 py-0.5 hover:text-[#f6e2e8] black:hover:text-white transition-colors"
           >
             Verdicts
           </a>
           <a
             href="#features"
-            className="rounded-full px-2 py-0.5 hover:text-[#f6e2e8] transition-colors"
+            className="rounded-full px-2 py-0.5 hover:text-[#f6e2e8] black:hover:text-white transition-colors"
           >
             Picks
           </a>
@@ -285,7 +292,7 @@ export function SiteHeader({
 
         <nav
           ref={desktopNavRef}
-          className="nimbus-surface-host relative hidden md:flex items-center gap-1 rounded-full border border-[#3b1646]/70 px-1.5 py-1 text-sm text-[#c4b1be]"
+          className="nimbus-surface-host relative hidden md:flex items-center gap-1 rounded-full border border-[#3b1646]/70 px-1.5 py-1 text-sm text-[#d8c7d4] black:border-white/12 black:text-neutral-300"
           aria-label="Primary"
         >
           <div
@@ -727,7 +734,7 @@ export function SiteHeader({
             itemRefs={desktopItemRefs}
             activeIndex={waterActiveIndex}
             orientation="horizontal"
-            tone="crimson"
+            tone={themeMeta.liquidTone}
             borderRadius={999}
             enabled={!isMobile}
             rippleSignal={navRipple}
@@ -740,6 +747,31 @@ export function SiteHeader({
         </nav>
 
         <div className="flex items-center gap-2">
+          {onToggleTheme && (
+            <button
+              type="button"
+              data-testid="theme-toggle-btn"
+              aria-pressed={isBlack}
+              aria-label={themeMeta.toggleAriaLabel}
+              title={isBlack ? 'Switch back to Crimson Nebula' : 'Switch to Classic Black version'}
+              onClick={(e) => {
+                e.stopPropagation();
+                onToggleTheme();
+              }}
+              className="font-mono-tech hidden sm:inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border border-[#3b1646]/80 bg-[#12081c]/85 px-3 text-[11px] font-semibold text-[#f6e2e8] hover:border-[#ff5c8a]/65 hover:bg-[#1c0b29] black:border-white/18 black:bg-[#111114]/90 black:text-neutral-200 black:hover:border-white/40 black:hover:bg-white/10 black:hover:text-white transition-all active:scale-95 cursor-pointer"
+            >
+              <span
+                aria-hidden="true"
+                className={
+                  isBlack
+                    ? 'h-2.5 w-2.5 rounded-full bg-gradient-to-br from-[#ff9ab8] via-[#ff1f5a] to-[#5c0d31] shadow-[0_0_8px_rgba(255,31,90,0.85)]'
+                    : 'h-2.5 w-2.5 rounded-full bg-[#050505] ring-1 ring-white/75 shadow-[inset_0_1px_2px_rgba(255,255,255,0.45)]'
+                }
+              />
+              <span>{isBlack ? 'Nebula' : 'Black'}</span>
+            </button>
+          )}
+
           <a
             href="#cta"
             className="gradient-button gradient-button--header hidden sm:inline-flex"
@@ -866,11 +898,40 @@ export function SiteHeader({
               >
                 Why Fluid Flow
               </a>
+              {onToggleTheme && (
+                <button
+                  type="button"
+                  data-testid="mobile-theme-toggle-btn"
+                  aria-pressed={isBlack}
+                  tabIndex={mobileMenuOpen ? 0 : -1}
+                  onClick={() => {
+                    onToggleTheme();
+                    setMobileMenuOpen(false);
+                  }}
+                  style={{ '--item-i': 5 } as React.CSSProperties}
+                  className="mobile-morph-item mt-1 flex items-center justify-between gap-2 whitespace-nowrap rounded-xl border border-white/12 bg-white/[0.04] px-3 py-2.5 text-left text-xs font-semibold text-white hover:bg-white/10 transition-colors cursor-pointer"
+                >
+                  <span className="inline-flex items-center gap-2">
+                    <span
+                      aria-hidden="true"
+                      className={
+                        isBlack
+                          ? 'h-2.5 w-2.5 rounded-full bg-gradient-to-br from-[#ff9ab8] via-[#ff1f5a] to-[#5c0d31] shadow-[0_0_8px_rgba(255,31,90,0.85)]'
+                          : 'h-2.5 w-2.5 rounded-full bg-[#050505] ring-1 ring-white/75'
+                      }
+                    />
+                    <span>{isBlack ? 'Switch to Crimson Nebula' : 'Switch to Black Version'}</span>
+                  </span>
+                  <span className="font-mono-tech text-[10px] uppercase tracking-wider text-neutral-400">
+                    {isBlack ? 'Nebula' : 'Black'}
+                  </span>
+                </button>
+              )}
               <a
                 href="#cta"
                 tabIndex={mobileMenuOpen ? 0 : -1}
                 onClick={() => setMobileMenuOpen(false)}
-                style={{ '--item-i': 5 } as React.CSSProperties}
+                style={{ '--item-i': 6 } as React.CSSProperties}
                 className="mobile-morph-item btn-purple mt-2 whitespace-nowrap rounded-xl px-3 py-2.5 text-center font-semibold text-black"
               >
                 Join Fluid Flow

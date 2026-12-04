@@ -25,6 +25,7 @@ import {
   type SearchCategoryId,
 } from '../../utils/keywords';
 import type { PieInputSlice } from '../../utils/pie3d';
+import type { ThemeMode } from '../../utils/themeMode';
 import { LiquidWaterSurface, type NimbusFx } from '../ui/liquid-glass-navbar';
 import { DynamicIsland } from '../widgets/DynamicIsland';
 import { FluidPie3D } from '../widgets/FluidPie3D';
@@ -44,6 +45,7 @@ interface HeroDashboardProps {
   onRemoveRecentSearch: (value: string) => void;
   onClearRecentSearches: () => void;
   onOpenReviews?: (originRect?: PacketOriginRect) => void;
+  themeMode?: ThemeMode;
 }
 
 const SIDEBAR_ITEMS: ReadonlyArray<{
@@ -308,7 +310,9 @@ export function HeroDashboard({
   onRemoveRecentSearch,
   onClearRecentSearches,
   onOpenReviews,
+  themeMode = 'nebula',
 }: HeroDashboardProps) {
+  const isBlack = themeMode === 'black';
   const [activeTab, setActiveTab] = useState<SidebarId>('overview');
   const [asideFx, setAsideFx] = useState<{ index: number; seq: number }>({ index: 0, seq: 0 });
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
@@ -772,10 +776,11 @@ export function HeroDashboard({
             animateIntroSlide(st.currentOffset, 0, st.maxTravel, st.thumbShift, 260);
           }}
           style={{
-            background:
-              'linear-gradient(90deg, rgba(255, 31, 90, 0.14) 0%, rgba(59, 22, 70, 0.18) 48%, rgba(14, 6, 24, 0.72) 100%)',
+            background: isBlack
+              ? 'linear-gradient(90deg, rgba(255, 255, 255, 0.08) 0%, rgba(30, 30, 34, 0.32) 48%, rgba(10, 10, 12, 0.88) 100%)'
+              : 'linear-gradient(90deg, rgba(255, 31, 90, 0.14) 0%, rgba(59, 22, 70, 0.18) 48%, rgba(14, 6, 24, 0.72) 100%)',
           }}
-          className="relative inline-flex select-none items-center overflow-visible rounded-full border border-[#ff5c8a]/35 bg-[#0e0618]/70 backdrop-blur-md text-xs sm:text-sm text-[#f6e2e8] hover:border-[#ff1f5a]/65 transition-colors cursor-grab active:cursor-grabbing touch-none"
+          className="relative inline-flex select-none items-center overflow-visible rounded-full border border-[#ff5c8a]/35 bg-[#0e0618]/70 backdrop-blur-md text-xs sm:text-sm text-[#f6e2e8] hover:border-[#ff1f5a]/65 black:border-white/18 black:bg-[#0a0a0c]/88 black:text-neutral-200 black:hover:border-white/40 transition-colors cursor-grab active:cursor-grabbing touch-none"
         >
           {/* Inner pocket slit revealed beneath the top seam as it unzips */}
           <span
@@ -786,9 +791,12 @@ export function HeroDashboard({
               width: '0%',
               height: '3px',
               opacity: 0,
-              background:
-                'radial-gradient(ellipse at 50% 100%, rgba(255, 31, 90, 0.58) 0%, rgba(5, 3, 9, 0.96) 72%)',
-              boxShadow: 'inset 0 1px 4px rgba(255, 31, 90, 0.5)',
+              background: isBlack
+                ? 'radial-gradient(ellipse at 50% 100%, rgba(255, 255, 255, 0.36) 0%, rgba(0, 0, 0, 0.96) 72%)'
+                : 'radial-gradient(ellipse at 50% 100%, rgba(255, 31, 90, 0.58) 0%, rgba(5, 3, 9, 0.96) 72%)',
+              boxShadow: isBlack
+                ? 'inset 0 1px 4px rgba(255, 255, 255, 0.28)'
+                : 'inset 0 1px 4px rgba(255, 31, 90, 0.5)',
             }}
             className="pointer-events-none absolute left-2 top-0 z-[5] rounded-full"
           />
@@ -802,7 +810,7 @@ export function HeroDashboard({
               opacity: 0,
               transform: 'translate3d(0, 0px, 0)',
             }}
-            className="pointer-events-none absolute left-0 -top-[1px] z-20 h-[10px] rounded-tl-full border-t border-[#f6e2e8]/80"
+            className="pointer-events-none absolute left-0 -top-[1px] z-20 h-[10px] rounded-tl-full border-t border-[#f6e2e8]/80 black:border-white/75"
           />
           {/* Sleek luminous top-seam split behind the Intro thumb */}
           <span
@@ -812,10 +820,12 @@ export function HeroDashboard({
             style={{
               width: '0%',
               opacity: 0,
-              background:
-                'linear-gradient(90deg, rgba(255, 92, 138, 0.3) 0%, #ff1f5a 55%, #f6e2e8 100%)',
-              boxShadow:
-                '0 0 12px rgba(255, 31, 90, 0.92), 0 0 6px rgba(246, 226, 232, 0.85)',
+              background: isBlack
+                ? 'linear-gradient(90deg, rgba(255, 255, 255, 0.3) 0%, #34d399 55%, #ffffff 100%)'
+                : 'linear-gradient(90deg, rgba(255, 92, 138, 0.3) 0%, #ff1f5a 55%, #f6e2e8 100%)',
+              boxShadow: isBlack
+                ? '0 0 12px rgba(52, 211, 153, 0.72), 0 0 6px rgba(255, 255, 255, 0.85)'
+                : '0 0 12px rgba(255, 31, 90, 0.92), 0 0 6px rgba(246, 226, 232, 0.85)',
             }}
             className="pointer-events-none absolute left-1 -top-[1px] z-20 h-[2px] rounded-full"
           />
@@ -826,8 +836,9 @@ export function HeroDashboard({
             aria-hidden="true"
             style={{
               opacity: 0,
-              background:
-                'radial-gradient(ellipse at 50% 50%, rgba(246, 226, 232, 0.98) 0%, rgba(255, 31, 90, 0.72) 42%, transparent 76%)',
+              background: isBlack
+                ? 'radial-gradient(ellipse at 50% 50%, rgba(255, 255, 255, 0.96) 0%, rgba(52, 211, 153, 0.55) 42%, transparent 76%)'
+                : 'radial-gradient(ellipse at 50% 50%, rgba(246, 226, 232, 0.98) 0%, rgba(255, 31, 90, 0.72) 42%, transparent 76%)',
               filter: 'blur(2px)',
             }}
             className="pointer-events-none absolute -inset-x-2 -top-2 z-30 h-4 rounded-full"
@@ -840,7 +851,7 @@ export function HeroDashboard({
                 transform: 'translate3d(0.0px, 0, 0)',
                 willChange: 'transform',
               }}
-              className="relative z-10 rounded-full bg-gradient-to-r from-[#c01245] to-[#ff1f5a] px-2.5 py-0.5 text-[11px] font-bold text-white shadow-[0_0_16px_rgba(255,31,90,0.78)]"
+              className="relative z-10 rounded-full bg-gradient-to-r from-[#c01245] to-[#ff1f5a] px-2.5 py-0.5 text-[11px] font-bold text-white shadow-[0_0_16px_rgba(255,31,90,0.78)] black:from-white black:to-neutral-200 black:text-black black:shadow-[0_0_14px_rgba(255,255,255,0.45)]"
             >
               Intro
             </span>
@@ -853,21 +864,18 @@ export function HeroDashboard({
               className="btn-shine inline-flex items-center gap-1.5"
             >
               Introducing Fluid Flow: One-stop game reviews{' '}
-              <ChevronRight className="h-3.5 w-3.5 shrink-0 text-[#f6e2e8]/80" aria-hidden="true" />
+              <ChevronRight className="h-3.5 w-3.5 shrink-0 text-[#f6e2e8]/80 black:text-neutral-300" aria-hidden="true" />
             </span>
           </span>
         </a>
 
-        <h1
-          style={{ fontFamily: "'Clash Display', sans-serif" }}
-          className="mt-7 text-5xl sm:text-7xl font-bold tracking-tight leading-[1.04]"
-        >
-          <span className="text-white">Every game review,</span>
+        <h1 className="font-display mt-7 text-5xl sm:text-7xl font-bold tracking-tight leading-[1.04]">
+          <span className="text-white nebula-heading">Every game review,</span>
           <br />
           <span className="grad-text">in one fluid flow.</span>
         </h1>
 
-        <p className="mx-auto mt-6 max-w-xl text-base sm:text-lg text-[#c8b5c2] leading-relaxed">
+        <p className="mx-auto mt-6 max-w-xl text-base sm:text-lg text-[#efe1eb] black:text-neutral-300 leading-relaxed nebula-copy">
           Introducing Fluid Flow, the one-stop game review website showing every review in one place, rated on Story, Graphics, and Action with simple Perfect, Okish, or Time Waste verdicts and smart game suggestions.
         </p>
 
@@ -885,13 +893,13 @@ export function HeroDashboard({
           aria-hidden="true"
         />
 
-        <div className="relative rounded-2xl border border-[#3b1646]/75 bg-[#0a0510]/80 backdrop-blur-md shadow-[0_0_28px_-6px_rgba(255,31,90,0.16),0_28px_80px_-20px_rgba(5,3,9,0.92)] text-left">
+        <div className="relative rounded-2xl border border-[#3b1646]/75 bg-[#0a0510]/80 backdrop-blur-md shadow-[0_0_28px_-6px_rgba(255,31,90,0.16),0_28px_80px_-20px_rgba(5,3,9,0.92)] black:border-white/12 black:bg-[#09090b]/92 black:shadow-[0_28px_80px_-20px_rgba(0,0,0,0.96)] text-left">
           <div
-            className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#ff5c8a]/45 to-transparent"
+            className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#ff5c8a]/45 to-transparent black:via-white/25"
             aria-hidden="true"
           />
 
-          <div className="flex items-center gap-3 border-b border-[#3b1646]/70 bg-[#140920]/75 px-4 py-3 rounded-t-2xl">
+          <div className="flex items-center gap-3 border-b border-[#3b1646]/70 bg-[#140920]/75 black:border-white/10 black:bg-[#111114]/90 px-4 py-3 rounded-t-2xl">
             <div>
               <div
                 role="button"
@@ -909,8 +917,8 @@ export function HeroDashboard({
                 }}
                 className={`flex items-center gap-1.5 rounded-lg border px-2.5 py-2 transition-all duration-300 active:scale-95 md:active:scale-100 cursor-pointer md:cursor-default md:border-transparent md:bg-transparent md:p-0 ${
                   mobileSidebarOpen
-                    ? 'border-[#ff1f5a]/55 bg-[#1a0b26] shadow-[0_0_16px_-4px_rgba(255,31,90,0.38)]'
-                    : 'border-[#3b1646]/75 bg-[#0a0510]/85 hover:border-[#ff5c8a]/45'
+                    ? 'border-[#ff1f5a]/55 bg-[#1a0b26] shadow-[0_0_16px_-4px_rgba(255,31,90,0.38)] black:border-white/35 black:bg-white/10 black:shadow-none'
+                    : 'border-[#3b1646]/75 bg-[#0a0510]/85 hover:border-[#ff5c8a]/45 black:border-white/14 black:bg-[#09090b] black:hover:border-white/30'
                 }`}
               >
                 <span className="window-dot-bounce h-2.5 w-2.5 rounded-full bg-[#FF5F57]" />
@@ -920,8 +928,8 @@ export function HeroDashboard({
             </div>
 
             <div className="ml-2 min-w-0">
-              <p className="text-xs font-semibold text-[#f6e2e8]">{activeTabLabel}</p>
-              <p className="text-[10px] text-[#c4b1be]">fluidflow.games</p>
+              <p className="text-xs font-semibold text-[#f6e2e8] black:text-white">{activeTabLabel}</p>
+              <p className="font-mono-tech text-[10px] text-[#d8c7d4] black:text-neutral-400">fluidflow.games</p>
             </div>
 
             <div className="ml-auto flex items-center gap-2">
@@ -944,7 +952,7 @@ export function HeroDashboard({
                   />
                 )}
               </div>
-              <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-[#f6e2e8] to-[#ff5c8a] text-[10px] font-bold text-[#050309] shadow-[0_0_12px_rgba(255,31,90,0.35)]">
+              <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-[#f6e2e8] to-[#ff5c8a] text-[10px] font-bold text-[#050309] shadow-[0_0_12px_rgba(255,31,90,0.35)] black:from-white black:to-neutral-300 black:text-black black:shadow-[0_0_12px_rgba(255,255,255,0.2)]">
                 FF
               </span>
             </div>
@@ -958,18 +966,18 @@ export function HeroDashboard({
               data-open={mobileSidebarOpen ? 'true' : 'false'}
               className={`nimbus-surface-host dashboard-aside-drawer ${
                 mobileSidebarOpen ? 'is-open' : ''
-              } relative w-full md:w-52 shrink-0 md:border-r border-[#3b1646]/70 bg-[#080410]/70 px-3 py-3 text-[12px] md:rounded-bl-2xl`}
+              } relative w-full md:w-52 shrink-0 md:border-r border-[#3b1646]/70 bg-[#080410]/70 black:border-white/10 black:bg-[#060608]/90 px-3 py-3 text-[12px] md:rounded-bl-2xl`}
               aria-label="Review hub sections"
             >
               <div className="dashboard-aside-inner relative z-10">
                 <div className="mb-2 flex items-center justify-between px-1 md:hidden">
-                  <span className="text-[10px] font-semibold uppercase tracking-wider text-[#a3a3a3]">
+                  <span className="font-mono-tech text-[10px] font-semibold uppercase tracking-wider text-[#d8c7d4] black:text-neutral-400">
                     Hub Features
                   </span>
                   <button
                     type="button"
                     onClick={() => setMobileSidebarOpen(false)}
-                    className="rounded-md px-1.5 py-0.5 text-[10px] font-medium text-[#a3a3a3] hover:text-white cursor-pointer"
+                    className="rounded-md px-1.5 py-0.5 text-[10px] font-medium text-[#d8c7d4] black:text-neutral-400 hover:text-white cursor-pointer"
                   >
                     Close
                   </button>
@@ -994,8 +1002,8 @@ export function HeroDashboard({
                       }}
                       className={`dashboard-aside-item ${idx > 0 ? 'mt-1 ' : ''}relative z-10 flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-left transition-colors cursor-pointer ${
                         isSelected
-                          ? 'bg-[#1a0b26] border border-[#ff1f5a]/40 md:bg-transparent md:border-transparent font-medium text-[#f6e2e8] md:text-white'
-                          : 'text-[#c4b1be] hover:bg-[#1a0b26]/70 md:hover:bg-transparent hover:text-[#f6e2e8]'
+                          ? 'bg-[#1a0b26] border border-[#ff1f5a]/40 black:bg-white/10 black:border-white/25 md:bg-transparent md:border-transparent black:md:bg-transparent black:md:border-transparent font-medium text-[#f6e2e8] black:text-white md:text-white'
+                          : 'text-[#d8c7d4] black:text-neutral-400 hover:bg-[#1a0b26]/70 black:hover:bg-white/[0.06] md:hover:bg-transparent black:md:hover:bg-transparent hover:text-white'
                       }`}
                     >
                       <span
@@ -1015,7 +1023,7 @@ export function HeroDashboard({
                 itemRefs={asideItemRefs}
                 activeIndex={activeTabIndex}
                 orientation="vertical"
-                tone="crimson"
+                tone={isBlack ? 'mono' : 'crimson'}
                 borderRadius={4}
                 enabled={!isMobile}
                 rippleSignal={asideFx}
@@ -1023,26 +1031,32 @@ export function HeroDashboard({
             </aside>
 
             <div className="min-w-0 flex-1 p-4 sm:p-5">
-              <div className="flex items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-2 rounded-lg border border-[#3b1646]/70 bg-[#140920]/75 px-3 py-1.5 text-[11px] text-[#c4b1be]">
-                  <Calendar className="h-3 w-3 text-[#ff5c8a]" aria-hidden="true" /> Story · Graphics · Action
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="font-mono-tech inline-flex items-center gap-1.5 sm:gap-2 whitespace-nowrap rounded-lg border border-[#3b1646]/70 bg-[#140920]/75 px-2.5 sm:px-3 py-1.5 text-[10px] sm:text-[11px] text-[#d8c7d4] black:border-white/12 black:bg-[#121215] black:text-neutral-300">
+                  <Calendar className="h-3 w-3 shrink-0 text-[#ff6b98] black:text-emerald-400" aria-hidden="true" /> Story · Graphics · Action
                 </span>
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#ff5c8a]/30 bg-[#ff1f5a]/10 px-2.5 py-1 text-[10px] font-medium text-[#f6e2e8]">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#ff1f5a] shadow-[0_0_8px_rgba(255,31,90,0.9)]" /> One-Stop Hub
+                <span className="font-mono-tech inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-[#ff5c8a]/30 bg-[#ff1f5a]/10 px-2.5 py-1 text-[10px] font-medium text-[#f6e2e8] black:border-white/15 black:bg-white/[0.06] black:text-neutral-200">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#ff1f5a] shadow-[0_0_8px_rgba(255,31,90,0.9)] black:bg-emerald-400 black:shadow-[0_0_8px_rgba(52,211,153,0.85)]" /> One-Stop Hub
                 </span>
               </div>
 
               <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div className="chart in rounded-xl border border-[#3b1646]/70 bg-[#07030c]/75 p-4 hover:border-[#ff1f5a]/45 transition-colors">
+                <div className="chart in rounded-xl border border-[#3b1646]/70 bg-[#07030c]/75 p-4 hover:border-[#ff1f5a]/45 black:border-white/12 black:bg-[#050507]/95 black:hover:border-white/25 transition-colors">
                   <div className="flex items-baseline justify-between gap-2">
-                    <p className="text-[11px] text-[#c4b1be]">{metric.visibilityLabel}</p>
-                    <p className="flex items-baseline gap-1.5 text-base font-bold text-[#f6e2e8] tabular-nums">
+                    <p className="text-[11px] text-[#d8c7d4] black:text-neutral-400">{metric.visibilityLabel}</p>
+                    <p className="font-mono-tech flex items-baseline gap-1.5 text-base font-bold text-white">
                       <AnimatedCounter
                         to={metric.visibilityVal}
                         decimals={metric.visibilityDec}
                         suffix={metric.visibilitySuf}
                       />
-                      <span className="text-[10px] font-semibold text-[#ff5c8a]">
+                      <span
+                        className={`text-[10px] font-semibold ${
+                          metric.visibilityDelta === 'Perfect'
+                            ? 'text-[#34d399]'
+                            : 'text-[#ff6b98] black:text-emerald-400'
+                        }`}
+                      >
                         {metric.visibilityDelta}
                       </span>
                     </p>
@@ -1071,7 +1085,7 @@ export function HeroDashboard({
                         const targetHeight = Math.round(bar.pct * JAR_FILL_SCALE);
                         return (
                           <div key={bar.label} className="flex-1 flex flex-col items-center justify-end h-full">
-                            <span className="mb-1 text-[10px] font-semibold text-neutral-200 tabular-nums leading-none">
+                            <span className="font-mono-tech mb-1 text-[10px] font-semibold text-[#f6e2e8] leading-none">
                               {bar.value}
                             </span>
                             <div
@@ -1101,7 +1115,7 @@ export function HeroDashboard({
                       {metric.ratingBars.map((bar) => (
                         <span
                           key={bar.label}
-                          className="flex-1 truncate text-center text-[10px] text-neutral-400"
+                          className="flex-1 truncate text-center text-[10px] text-[#c4b1be]"
                         >
                           {bar.label}
                         </span>
@@ -1110,16 +1124,16 @@ export function HeroDashboard({
                   </div>
                 </div>
 
-                <div className="chart in rounded-xl border border-[#3b1646]/70 bg-[#07030c]/75 p-4 hover:border-[#ff1f5a]/45 transition-colors">
+                <div className="chart in rounded-xl border border-[#3b1646]/70 bg-[#07030c]/75 p-4 hover:border-[#ff1f5a]/45 black:border-white/12 black:bg-[#050507]/95 black:hover:border-white/25 transition-colors">
                   <div className="flex items-baseline justify-between gap-2">
-                    <p className="text-[11px] text-[#c4b1be]">{metric.kwLabel}</p>
-                    <p className="flex items-baseline gap-1.5 text-base font-bold text-[#f6e2e8] tabular-nums">
+                    <p className="text-[11px] text-[#d8c7d4] black:text-neutral-400">{metric.kwLabel}</p>
+                    <p className="font-mono-tech flex items-baseline gap-1.5 text-base font-bold text-white">
                       <AnimatedCounter
                         to={metric.kwVal}
                         decimals={metric.kwDec}
                         suffix={metric.kwSuf}
                       />
-                      <span className="text-[10px] font-semibold text-[#ff5c8a]">
+                      <span className="text-[10px] font-semibold text-[#ff6b98] black:text-emerald-400">
                         {metric.kwDelta}
                       </span>
                     </p>
@@ -1129,12 +1143,12 @@ export function HeroDashboard({
                 </div>
               </div>
 
-              <div className="mt-4 rounded-xl border border-[#3b1646]/70 bg-[#07030c]/75 p-4 hover:border-[#ff1f5a]/45 transition-colors">
+              <div className="mt-4 rounded-xl border border-[#3b1646]/70 bg-[#07030c]/75 p-4 hover:border-[#ff1f5a]/45 black:border-white/12 black:bg-[#050507]/95 black:hover:border-white/25 transition-colors">
                 <div className="flex items-center justify-between gap-2">
-                  <p className="text-[11px] font-semibold text-[#c4b1be]" id="kw-head">
+                  <p className="text-[11px] font-semibold text-[#d8c7d4] black:text-neutral-300" id="kw-head">
                     {summary.heading}
                   </p>
-                  <span className="text-[10px] text-[#c4b1be]" id="kw-sub">
+                  <span className="font-mono-tech text-[10px] text-[#d8c7d4] black:text-neutral-400" id="kw-sub">
                     {summary.subtitle}
                   </span>
                 </div>
@@ -1150,21 +1164,21 @@ export function HeroDashboard({
                     return (
                       <div key={kw.term} className="kw-row flex items-center gap-3" data-kw={kw.term}>
                         <div className="w-40 sm:w-48 shrink-0">
-                          <p className="truncate font-semibold text-[#f6e2e8]">{kw.term}</p>
-                          <p className="truncate text-[10px] text-[#c4b1be]">
+                          <p className="truncate font-semibold text-[#f6e2e8] black:text-white">{kw.term}</p>
+                          <p className="font-mono-tech truncate text-[10px] text-[#d8c7d4] black:text-neutral-400">
                             Story {kw.story} · Graphics {kw.graphics} · Action {kw.action}
                           </p>
                         </div>
-                        <div className="hidden sm:block h-1.5 flex-1 rounded-full bg-[#3b1646]/45">
+                        <div className="hidden sm:block h-1.5 flex-1 rounded-full bg-[#3b1646]/45 black:bg-white/10">
                           <div
-                            className="h-1.5 rounded-full bg-gradient-to-r from-[#c01245] to-[#ff1f5a]"
+                            className="h-1.5 rounded-full bg-gradient-to-r from-[#c01245] to-[#ff1f5a] black:from-emerald-600 black:to-emerald-400"
                             style={{ width: `${kw.widthPct}%` }}
                           />
                         </div>
-                        <span className="hidden md:inline truncate text-[10px] text-[#c4b1be]">
+                        <span className="hidden md:inline truncate text-[10px] text-[#d8c7d4] black:text-neutral-400">
                           {kw.suggestion}
                         </span>
-                        <span className={`ml-auto sm:ml-0 shrink-0 rounded-md px-2 py-0.5 text-[11px] font-bold ${verdictClass}`}>
+                        <span className={`font-mono-tech ml-auto sm:ml-0 shrink-0 rounded-md px-2 py-0.5 text-[11px] font-semibold ${verdictClass}`}>
                           {kw.verdict}
                         </span>
                       </div>
@@ -1175,7 +1189,7 @@ export function HeroDashboard({
                 {visibleKeywords.length === 0 && (
                   <div
                     id="kw-empty"
-                    className="mt-2.5 flex flex-col items-center gap-2 rounded-xl border border-dashed border-[#3b1646]/75 p-3 text-center text-[11px] text-[#c4b1be]"
+                    className="mt-2.5 flex flex-col items-center gap-2 rounded-xl border border-dashed border-[#3b1646]/75 p-3 text-center text-[11px] text-[#c4b1be] black:border-white/15 black:text-neutral-400"
                   >
                     <span>No game reviews match your search.</span>
                     {(query.trim() || activeCategory) && (
@@ -1185,7 +1199,7 @@ export function HeroDashboard({
                           onQueryChange('');
                           onCategoryChange(null);
                         }}
-                        className="rounded-lg border border-[#ff5c8a]/35 bg-[#ff1f5a]/10 px-2.5 py-1 text-[11px] font-medium text-[#f6e2e8] hover:bg-[#ff1f5a]/20 transition-colors cursor-pointer"
+                        className="rounded-lg border border-[#ff5c8a]/35 bg-[#ff1f5a]/10 px-2.5 py-1 text-[11px] font-medium text-[#f6e2e8] hover:bg-[#ff1f5a]/20 black:border-white/20 black:bg-white/10 black:text-white black:hover:bg-white/15 transition-colors cursor-pointer"
                       >
                         Reset filters
                       </button>

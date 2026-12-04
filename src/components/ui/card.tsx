@@ -5,7 +5,7 @@ export const Card = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDi
     <div
       ref={ref}
       data-slot="card"
-      className={`[--card-spacing:1.5rem] relative flex flex-col gap-5 overflow-hidden rounded-2xl border border-[#3b1646]/85 bg-[#0a0510]/88 py-(--card-spacing) text-[#f6e2e8] backdrop-blur-2xl shadow-[0_28px_80px_-16px_rgba(5,3,9,0.94),0_0_52px_-16px_rgba(255,31,90,0.34)] ${className}`.trim()}
+      className={`[--card-spacing:1.5rem] relative flex flex-col gap-5 overflow-hidden rounded-2xl border border-[#3b1646]/85 bg-[#0a0510]/88 py-(--card-spacing) text-[#f6e2e8] backdrop-blur-2xl shadow-[0_28px_80px_-16px_rgba(5,3,9,0.94),0_0_52px_-16px_rgba(255,31,90,0.34)] black:border-white/15 black:bg-[#09090b]/94 black:text-neutral-100 black:shadow-[0_28px_80px_-16px_rgba(0,0,0,0.96)] ${className}`.trim()}
       {...props}
     />
   ),

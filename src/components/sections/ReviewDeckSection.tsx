@@ -8,13 +8,20 @@ import {
   evaluateSpringEase,
 } from "../../utils/appRoute";
 import { TeamLanyardRail } from "../ui/team-lanyard-rail";
+import type { ThemeMode } from "../../utils/themeMode";
 
 interface ReviewDeckSectionProps {
   onBackHome?: () => void;
   preview?: boolean;
+  themeMode?: ThemeMode;
 }
 
-export function ReviewDeckSection({ onBackHome, preview = false }: ReviewDeckSectionProps) {
+export function ReviewDeckSection({
+  onBackHome,
+  preview = false,
+  themeMode = "nebula",
+}: ReviewDeckSectionProps) {
+  const isBlack = themeMode === "black";
   const trackRef = useRef<HTMLAnchorElement | null>(null);
   const thumbRef = useRef<HTMLSpanElement | null>(null);
   const textRef = useRef<HTMLSpanElement | null>(null);
@@ -239,10 +246,11 @@ export function ReviewDeckSection({ onBackHome, preview = false }: ReviewDeckSec
               animateSlide(st.currentOffset, 0, st.maxTravel, st.thumbShift, 260);
             }}
             style={{
-              background:
-                "linear-gradient(270deg, rgba(255, 31, 90, 0.16) 0%, rgba(59, 22, 70, 0.2) 48%, rgba(14, 6, 24, 0.78) 100%)",
+              background: isBlack
+                ? "linear-gradient(270deg, rgba(255, 255, 255, 0.08) 0%, rgba(30, 30, 36, 0.45) 48%, rgba(9, 9, 11, 0.9) 100%)"
+                : "linear-gradient(270deg, rgba(255, 31, 90, 0.16) 0%, rgba(59, 22, 70, 0.2) 48%, rgba(14, 6, 24, 0.78) 100%)",
             }}
-            className="relative inline-flex min-w-[244px] sm:min-w-[272px] max-w-full select-none items-center justify-between gap-3 overflow-hidden rounded-full border border-[#ff5c8a]/35 bg-[#0e0618]/75 backdrop-blur-md py-1 pl-3.5 pr-1 text-xs sm:text-sm text-[#f6e2e8] hover:border-[#ff1f5a]/65 transition-colors cursor-grab active:cursor-grabbing touch-none"
+            className="relative inline-flex min-w-[244px] sm:min-w-[272px] max-w-full select-none items-center justify-between gap-3 overflow-hidden rounded-full border border-[#ff5c8a]/35 bg-[#0e0618]/75 backdrop-blur-md py-1 pl-3.5 pr-1 text-xs sm:text-sm text-[#f6e2e8] hover:border-[#ff1f5a]/65 black:border-white/18 black:bg-[#09090b]/90 black:text-neutral-100 black:hover:border-white/40 transition-colors cursor-grab active:cursor-grabbing touch-none"
           >
             <span
               ref={textRef}
@@ -252,7 +260,7 @@ export function ReviewDeckSection({ onBackHome, preview = false }: ReviewDeckSec
               }}
               className="btn-shine inline-flex items-center gap-1.5 font-medium"
             >
-              <ArrowLeft className="h-3.5 w-3.5 shrink-0 text-[#ff5c8a]" aria-hidden="true" />
+              <ArrowLeft className="h-3.5 w-3.5 shrink-0 text-[#ff5c8a] black:text-emerald-400" aria-hidden="true" />
               <span>Back to Home</span>
             </span>
             <span
@@ -262,22 +270,19 @@ export function ReviewDeckSection({ onBackHome, preview = false }: ReviewDeckSec
                 transform: "translate3d(0.0px, 0, 0)",
                 willChange: "transform",
               }}
-              className="relative z-10 rounded-full bg-gradient-to-r from-[#c01245] to-[#ff1f5a] px-2.5 py-0.5 text-[11px] font-bold text-white shadow-[0_0_16px_rgba(255,31,90,0.55)]"
+              className="relative z-10 rounded-full bg-gradient-to-r from-[#c01245] to-[#ff1f5a] px-2.5 py-0.5 text-[11px] font-bold text-white shadow-[0_0_16px_rgba(255,31,90,0.55)] black:from-white black:to-neutral-200 black:text-black black:shadow-[0_0_16px_rgba(255,255,255,0.3)]"
             >
               Home
             </span>
           </a>
         </div>
-        <p className="reveal in text-xs font-bold uppercase tracking-[0.18em] text-[#ff5c8a]">
+        <p className="reveal in font-mono-tech text-xs font-semibold uppercase tracking-[0.18em] text-[#ff6b98] black:text-emerald-400">
           Scroll-Stacking Showcase
         </p>
-        <h2
-          style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
-          className="reveal in mt-1.5 text-3xl font-extrabold tracking-tight text-white sm:text-5xl"
-        >
+        <h2 className="reveal in mt-1.5 font-display nebula-heading text-3xl font-semibold tracking-tight text-white sm:text-5xl">
           Featured Reviews &amp; Partner Sources
         </h2>
-        <p className="reveal in mx-auto mt-2 max-w-2xl text-sm leading-relaxed text-[#c4b1be] sm:text-base">
+        <p className="reveal in mx-auto mt-2 max-w-2xl text-sm leading-relaxed text-[#d8c7d4] black:text-neutral-400 nebula-copy sm:text-base">
           Scroll to deal through Fluid Flow’s Story, Graphics, and Action verdicts alongside the partner game review websites powering every score.
         </p>
       </div>
@@ -289,7 +294,7 @@ export function ReviewDeckSection({ onBackHome, preview = false }: ReviewDeckSec
         caption="Scroll or drag the infinite rail, pull a badge down, click to flip it."
         autoplay={!preview}
         loop={!preview}
-        className="mt-8 border-y border-[#3b1646]/70"
+        className="mt-8 border-y border-[#3b1646]/70 black:border-white/10"
       />
     </section>
   );
